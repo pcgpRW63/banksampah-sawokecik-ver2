@@ -515,13 +515,61 @@
       flex-shrink: 0;
     }
 
-    /* Unit Toggle (kg / gr) */
+
+    /* Password / PIN Eye Toggle */
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap .input {
+      padding-right: 46px;
+    }
+    .pass-eye-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--muted-dark);
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background .15s ease, color .15s ease;
+    }
+    .pass-eye-btn:hover, .pass-eye-btn:active {
+      background: #E2E8F0;
+      color: var(--ink);
+    }
+    .harga-ed-row.is-new {
+      background: #ECFDF5 !important;
+      border-color: #10B981 !important;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.14);
+    }
+    .new-item-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #065F46;
+      background: #D1FAE5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Unit Toggle (kg / gr / bh) */
     .unit-row { display: flex; gap: 8px; align-items: stretch; }
     .unit-toggle {
       display: inline-flex; background: #E2E8F0; border-radius: 12px; padding: 3px; flex-shrink: 0;
     }
     .unit-btn {
-      border: none; background: transparent; padding: 8px 14px; border-radius: 9px;
+      border: none; background: transparent; padding: 8px 11px; border-radius: 9px;
       font-family: inherit; font-weight: 800; font-size: 13.5px; color: var(--muted-dark);
       cursor: pointer;
     }
@@ -841,7 +889,7 @@
       <div class="media-strip">
         <div class="media-card m-green">
           <div class="media-tag">🌿 Jadwal &amp; Layanan RW 63</div>
-          <h4>LAYANAN BANK SAMPAH "SAWO KECIK"</h4>
+          <h4>JANJI LAYANAN BANK SAMPAH "SAWO KECIK"</h4>
           <ol>
             <li>Jadwal penimbangan rutin setiap <strong>Sabtu mulai 09:00 WIB</strong>.</li>
             <li>Kuota <strong>30 nasabah/hari</strong> (interval 6 menit) agar tidak antre berdesakan.</li>
@@ -908,13 +956,14 @@
         </div>
         <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted-dark);">Coba hitung perkiraan rupiah sebelum berangkat menimbang (mendukung koma seperti <strong>0,5</strong> atau <strong>1,25 kg</strong>):</p>
         <div class="form-group">
-          <select id="calcJenis" class="select" onchange="hitungSimulasi()"></select>
+          <select id="calcJenis" class="select" onchange="onCalcJenisChange()"></select>
         </div>
         <div class="unit-row" style="margin-bottom:10px;">
           <input id="calcBerat" class="input" type="text" inputmode="decimal" placeholder="Contoh: 1,5" oninput="hitungSimulasi()" />
           <div class="unit-toggle">
             <button type="button" id="calcUnitKg" class="unit-btn active" onclick="setCalcUnit('kg')">kg</button>
             <button type="button" id="calcUnitGr" class="unit-btn" onclick="setCalcUnit('gr')">gr</button>
+            <button type="button" id="calcUnitBh" class="unit-btn" onclick="setCalcUnit('bh')">bh</button>
           </div>
         </div>
         <div class="alert alert-green" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center;">
@@ -940,7 +989,10 @@
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted-dark);">Khusus pengurus Bank Sampah "Sawo Kecik" RW 63 untuk presensi TTD, pencatatan berat pecahan, kelola 250+ nasabah, dan pengaturan.</p>
         <div class="form-group">
           <label class="form-label">Password Admin</label>
-          <input id="adminPassInput" type="password" class="input" placeholder="Masukkan password pengurus..." onkeydown="if(event.key==='Enter') loginAdmin()" />
+          <div class="pass-wrap">
+            <input id="adminPassInput" type="password" class="input" placeholder="Masukkan password pengurus..." onkeydown="if(event.key==='Enter') loginAdmin()" />
+            <button type="button" class="pass-eye-btn" onclick="togglePasswordVisibility('adminPassInput', this)" aria-label="Tampilkan atau sembunyikan password" title="Lihat Password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
         </div>
         <button class="btn btn-primary btn-block" onclick="loginAdmin()">Buka Panel Pengurus →</button>
       </div>
@@ -983,7 +1035,7 @@
           <div class="card">
             <div class="card-title">
               <span>⚖️ Catat Setoran Sampah</span>
-              <span class="pill pill-green">Pecahan kg / gr</span>
+              <span class="pill pill-green">kg / gr / bh</span>
             </div>
             <input type="hidden" id="setorIdDaftar" value="" />
             <div class="form-group">
@@ -1003,19 +1055,20 @@
             <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
               <div class="form-group">
                 <label class="form-label">Jenis Sampah</label>
-                <select id="setorJenis" class="select" onchange="updateSetorPreview()"></select>
+                <select id="setorJenis" class="select" onchange="onSetorJenisChange()"></select>
               </div>
               <div class="form-group">
-                <label class="form-label">Berat Sampah (Boleh pakai koma / titik)</label>
+                <label class="form-label" id="setorBeratLabel">Berat / Jumlah Sampah (Boleh pakai koma / titik)</label>
                 <div class="unit-row">
                   <input id="setorBerat" class="input" type="text" inputmode="decimal" placeholder="Misal: 1,25 atau 0,5" oninput="updateSetorPreview()" />
                   <div class="unit-toggle">
                     <button type="button" id="setorUnitKg" class="unit-btn active" onclick="setSetorUnit('kg')">kg</button>
                     <button type="button" id="setorUnitGr" class="unit-btn" onclick="setSetorUnit('gr')">gr</button>
+                    <button type="button" id="setorUnitBh" class="unit-btn" onclick="setSetorUnit('bh')">bh</button>
                   </div>
                 </div>
                 <div id="setorPreviewText" style="margin-top:6px; font-size:12.5px; color:var(--muted-dark); font-weight:700;">
-                  Perkiraan: 0 gr = Rp 0
+                  Perkiraan: 0 = Rp 0
                 </div>
               </div>
               <div class="form-group" style="margin-bottom:10px;">
@@ -1093,7 +1146,13 @@
             <div class="form-group"><label class="form-label">Nama Bank Sampah</label><input id="setNamaBank" class="input" type="text" /></div>
             <div class="form-group"><label class="form-label">Wilayah</label><input id="setWilayah" class="input" type="text" /></div>
             <div class="form-group"><label class="form-label">No. WA Pengurus (628...)</label><input id="setWaAdmin" class="input" type="tel" /></div>
-            <div class="form-group"><label class="form-label">Password Admin</label><input id="setPassAdmin" class="input" type="text" /></div>
+            <div class="form-group">
+              <label class="form-label">Password Admin</label>
+              <div class="pass-wrap">
+                <input id="setPassAdmin" class="input" type="password" placeholder="Password panel pengurus" />
+                <button type="button" class="pass-eye-btn" onclick="togglePasswordVisibility('setPassAdmin', this)" aria-label="Tampilkan atau sembunyikan password" title="Lihat Password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
               <div class="form-group"><label class="form-label">Jam Mulai</label><input id="setJamMulai" class="input" type="text" placeholder="09:00" /></div>
               <div class="form-group"><label class="form-label">Kuota</label><input id="setKuota" class="input" type="number" placeholder="30" /></div>
@@ -1105,8 +1164,8 @@
           <!-- Edit Daftar Harga -->
           <div class="card">
             <div class="card-title">
-              <span>🏷️ Atur Harga Sampah (Rp/kg)</span>
-              <button class="btn btn-xs btn-outline" onclick="addHargaRowUI()">+ Jenis</button>
+              <span>🏷️ Atur Harga Sampah (kg / gr / bh)</span>
+              <button class="btn btn-xs btn-primary" onclick="addHargaRowUI()">+ Tambah Item</button>
             </div>
             <div id="admHargaEditor"></div>
             <button class="btn btn-green btn-block btn-sm" style="margin-top:10px;" onclick="saveHargaList()">💾 Simpan Daftar Harga ke GSheet</button>
@@ -1220,7 +1279,10 @@
       </div>
       <div class="form-group">
         <label class="form-label">2. Masukkan PIN Rahasia (4 Angka)</label>
-        <input id="saldoPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Contoh: 1234" onkeydown="if(event.key==='Enter') cekSaldoNow()" />
+        <div class="pass-wrap">
+          <input id="saldoPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Contoh: 1234" onkeydown="if(event.key==='Enter') cekSaldoNow()" />
+          <button type="button" class="pass-eye-btn" onclick="togglePasswordVisibility('saldoPinInput', this)" aria-label="Tampilkan atau sembunyikan PIN" title="Lihat PIN"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
       </div>
       <button class="btn btn-primary btn-block" onclick="cekSaldoNow()">🔓 Lihat Saldo Saya</button>
       <div style="text-align:center; margin-top:10px;">
@@ -1259,7 +1321,10 @@
       </div>
       <div class="form-group">
         <label class="form-label">PIN 4 Angka (untuk keamanan)</label>
-        <input id="waPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN Anda" />
+        <div class="pass-wrap">
+          <input id="waPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN Anda" />
+          <button type="button" class="pass-eye-btn" onclick="togglePasswordVisibility('waPinInput', this)" aria-label="Tampilkan atau sembunyikan PIN" title="Lihat PIN"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
       </div>
       <div class="form-group">
         <label class="form-label">Nomor WhatsApp Baru</label>
@@ -1379,7 +1444,7 @@
     // TEMPEL LINK WEB APP (/exec) GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
     // =========================================================================
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbznkdHAiXAZO_c9ufjbKAQtiCOITMkTCo48iC9cOSy85BjEwi2arxpfSsnwFaEoOTE5fQ/exec';
+    const DEFAULT_GAS_URL = 'TEMPEL_URL_EXEC_BARU_DISINI';
 
     // (Opsional) Jika ingin memunculkan tombol pindah ke Repo Versi 1,
     // isi dengan link lengkap Repo 1, misal: 'https://pcgprw63.github.io/bank-sampah-rw63/'
@@ -1480,6 +1545,106 @@
     function formatBeratKg(gram) {
       const kg = (Number(gram) || 0) / 1000;
       return kg.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 }) + ' kg';
+    }
+
+    function formatAngkaId(num) {
+      return (Number(num) || 0).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+    }
+
+    function normalizeSatuan(s) {
+      const v = String(s || 'kg').trim().toLowerCase();
+      if (v === 'gr' || v === 'gram' || v === 'g') return 'gr';
+      if (v === 'bh' || v === 'buah' || v === 'pcs' || v === 'biji') return 'bh';
+      return 'kg';
+    }
+
+    function detectTrxSatuan(t) {
+      if (t && t.satuan) return normalizeSatuan(t.satuan);
+      const cat = String((t && t.catatan) || '').toLowerCase();
+      if (cat.includes('[satuan:bh]') || /\[\s*[\d.,]+\s*bh\s*\]/i.test(cat)) return 'bh';
+      if (cat.includes('[satuan:gr]')) return 'gr';
+      const found = STATE.harga.find(h => String(h.nama_jenis || '').trim().toLowerCase() === String((t && t.jenis_sampah) || '').trim().toLowerCase());
+      if (found) return normalizeSatuan(found.satuan);
+      return 'kg';
+    }
+
+    function formatTrxQty(t) {
+      const st = detectTrxSatuan(t);
+      const val = Number(t.berat_gram) || 0;
+      if (st === 'bh') return `${formatAngkaId(val)} bh`;
+      if (st === 'gr') return `${formatAngkaId(val)} gr`;
+      return formatBeratKg(val);
+    }
+
+    function hitungNilaiItem(jenis, rawVal, inputUnit) {
+      const unit = normalizeSatuan(inputUnit);
+      const itemSatuan = normalizeSatuan(jenis && jenis.satuan);
+      const harga = Number(jenis && jenis.harga_per_kg) || 0;
+      const raw = Number(rawVal) || 0;
+      if (!jenis || raw <= 0) {
+        return { berat_gram: 0, total_rp: 0, unit, itemSatuan, displayQty: '0', detailText: '0 = Rp 0' };
+      }
+
+      if (unit === 'bh') {
+        const rp = Math.round(raw * harga);
+        return {
+          berat_gram: raw,
+          total_rp: rp,
+          unit: 'bh',
+          itemSatuan,
+          displayQty: `${formatAngkaId(raw)} bh`,
+          detailText: `${formatAngkaId(raw)} bh × ${formatRp(harga)}`
+        };
+      }
+
+      const gram = unit === 'kg' ? Math.round(raw * 1000 * 100) / 100 : raw;
+      let rp = 0;
+      if (itemSatuan === 'gr') {
+        rp = Math.round(gram * harga);
+      } else if (itemSatuan === 'bh') {
+        rp = Math.round(raw * harga);
+      } else {
+        rp = Math.round((gram / 1000) * harga);
+      }
+
+      const displayQty = unit === 'gr'
+        ? `${formatAngkaId(gram)} gr (${formatBeratKg(gram)})`
+        : `${formatBeratKg(gram)} (${formatAngkaId(gram)} gr)`;
+
+      return {
+        berat_gram: gram,
+        total_rp: rp,
+        unit,
+        itemSatuan,
+        displayQty,
+        detailText: `${displayQty} × ${formatRp(harga)}/${itemSatuan}`
+      };
+    }
+
+    const EYE_OPEN_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = show ? EYE_OFF_ICON : EYE_OPEN_ICON;
+        btn.title = show ? 'Sembunyikan' : 'Tampilkan';
+      }
+    }
+
+    function resetPasswordField(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = 'password';
+      const wrap = inp.closest('.pass-wrap');
+      const btn = wrap ? wrap.querySelector('.pass-eye-btn') : null;
+      if (btn) {
+        btn.innerHTML = EYE_OPEN_ICON;
+        btn.title = 'Tampilkan';
+      }
     }
 
     function cleanPhone(raw) {
@@ -2097,6 +2262,7 @@
         document.getElementById('saldoNasabahId').value = '';
       }
       document.getElementById('saldoPinInput').value = '';
+      resetPasswordField('saldoPinInput');
       document.getElementById('saldoResultArea').innerHTML = '';
       openModal('modalSaldo');
     }
@@ -2121,7 +2287,11 @@
         .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')));
 
       const totalRp = trxList.reduce((acc, t) => acc + (Number(t.total_rp) || 0), 0);
-      const totalGram = trxList.reduce((acc, t) => acc + (Number(t.berat_gram) || 0), 0);
+      const totalGram = trxList.filter(t => detectTrxSatuan(t) !== 'bh').reduce((acc, t) => acc + (Number(t.berat_gram) || 0), 0);
+      const totalBh = trxList.filter(t => detectTrxSatuan(t) === 'bh').reduce((acc, t) => acc + (Number(t.berat_gram) || 0), 0);
+      const totalSetorLabel = totalBh > 0
+        ? (totalGram > 0 ? `${formatBeratKg(totalGram)} + ${formatAngkaId(totalBh)} bh` : `${formatAngkaId(totalBh)} bh`)
+        : formatBeratKg(totalGram);
       const st = getStatusNasabah(nsb);
 
       area.innerHTML = `
@@ -2133,7 +2303,7 @@
           <div style="font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px;">${formatRp(totalRp)}</div>
           <div style="font-size:12.5px; opacity:.92;">${escapeHtml(nsb.nama)} • ${escapeHtml(nsb.alamat || '-')}</div>
           <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.22); display:flex; justify-content:space-between; font-size:12px;">
-            <span>Total Setor: <strong>${formatBeratKg(totalGram)}</strong></span>
+            <span>Total Setor: <strong>${totalSetorLabel}</strong></span>
             <span>Transaksi: <strong>${trxList.length}x</strong></span>
           </div>
         </div>
@@ -2144,7 +2314,7 @@
             <div class="list-row">
               <div>
                 <div style="font-size:13.5px; font-weight:700;">${escapeHtml(t.jenis_sampah)}</div>
-                <div style="font-size:12px; color:var(--muted);">${formatDateIndo(t.tanggal)} • ${formatBeratKg(t.berat_gram)}</div>
+                <div style="font-size:12px; color:var(--muted);">${formatDateIndo(t.tanggal)} • ${formatTrxQty(t)}</div>
               </div>
               <strong style="color:var(--green-deep); font-size:14px;">+${formatRp(t.total_rp)}</strong>
             </div>
@@ -2248,6 +2418,7 @@
         document.getElementById('waBaruInput').value = '';
       }
       document.getElementById('waPinInput').value = '';
+      resetPasswordField('waPinInput');
       openModal('modalUbahWa');
     }
 
@@ -2334,21 +2505,36 @@
     // =========================================================================
     function populateJenisDropdowns() {
       const opts = STATE.harga.map((h, i) =>
-        `<option value="${i}">${escapeHtml(h.nama_jenis)} (${formatRp(h.harga_per_kg)}/${h.satuan || 'kg'})</option>`
+        `<option value="${i}">${escapeHtml(h.nama_jenis)} (${formatRp(h.harga_per_kg)}/${normalizeSatuan(h.satuan)})</option>`
       ).join('');
       const cSel = document.getElementById('calcJenis');
       const sSel = document.getElementById('setorJenis');
       if (cSel) cSel.innerHTML = opts;
       if (sSel) sSel.innerHTML = opts;
-      hitungSimulasi();
-      updateSetorPreview();
+      onCalcJenisChange();
+      onSetorJenisChange();
+    }
+
+    function onCalcJenisChange() {
+      const cSel = document.getElementById('calcJenis');
+      if (!cSel) return;
+      const idx = parseInt(cSel.value, 10) || 0;
+      const item = STATE.harga[idx];
+      if (item) {
+        setCalcUnit(normalizeSatuan(item.satuan));
+      } else {
+        hitungSimulasi();
+      }
     }
 
     function setCalcUnit(u) {
-      STATE.calcUnit = u;
-      document.getElementById('calcUnitKg').classList.toggle('active', u === 'kg');
-      document.getElementById('calcUnitGr').classList.toggle('active', u === 'gr');
-      document.getElementById('calcBerat').placeholder = u === 'kg' ? 'Contoh: 1,5' : 'Contoh: 500';
+      const unit = normalizeSatuan(u);
+      STATE.calcUnit = unit;
+      document.getElementById('calcUnitKg').classList.toggle('active', unit === 'kg');
+      document.getElementById('calcUnitGr').classList.toggle('active', unit === 'gr');
+      document.getElementById('calcUnitBh').classList.toggle('active', unit === 'bh');
+      document.getElementById('calcBerat').placeholder =
+        unit === 'bh' ? 'Contoh: 5 atau 10' : (unit === 'gr' ? 'Contoh: 500' : 'Contoh: 1,5');
       hitungSimulasi();
     }
 
@@ -2360,9 +2546,8 @@
         document.getElementById('calcHasil').textContent = 'Rp 0';
         return;
       }
-      const kg = STATE.calcUnit === 'kg' ? raw : (raw / 1000);
-      const rp = Math.round(kg * (Number(item.harga_per_kg) || 0));
-      document.getElementById('calcHasil').textContent = formatRp(rp);
+      const res = hitungNilaiItem(item, raw, STATE.calcUnit);
+      document.getElementById('calcHasil').textContent = formatRp(res.total_rp);
     }
 
     function renderHargaView() {
@@ -2398,6 +2583,7 @@
       }
       STATE.isAdmin = true;
       document.getElementById('adminPassInput').value = '';
+      resetPasswordField('adminPassInput');
       document.getElementById('adminLoginCard').style.display = 'none';
       document.getElementById('adminDashboard').style.display = 'block';
       renderAdminAll();
@@ -2574,12 +2760,33 @@
       showToast('Siap mencatat setoran ' + reg.nama);
     }
 
-    // --- ADMIN TAB 2: CATAT SETORAN PECAHAN (KG / GR) ---
+    // --- ADMIN TAB 2: CATAT SETORAN (KG / GR / BH) ---
+    function onSetorJenisChange() {
+      const sSel = document.getElementById('setorJenis');
+      if (!sSel) return;
+      const idx = parseInt(sSel.value, 10) || 0;
+      const jenis = STATE.harga[idx];
+      if (jenis) {
+        setSetorUnit(normalizeSatuan(jenis.satuan));
+      } else {
+        updateSetorPreview();
+      }
+    }
+
     function setSetorUnit(u) {
-      STATE.setorUnit = u;
-      document.getElementById('setorUnitKg').classList.toggle('active', u === 'kg');
-      document.getElementById('setorUnitGr').classList.toggle('active', u === 'gr');
-      document.getElementById('setorBerat').placeholder = u === 'kg' ? 'Misal: 1,25 atau 0,5' : 'Misal: 250 atau 125,5';
+      const unit = normalizeSatuan(u);
+      STATE.setorUnit = unit;
+      document.getElementById('setorUnitKg').classList.toggle('active', unit === 'kg');
+      document.getElementById('setorUnitGr').classList.toggle('active', unit === 'gr');
+      document.getElementById('setorUnitBh').classList.toggle('active', unit === 'bh');
+      const lbl = document.getElementById('setorBeratLabel');
+      if (lbl) {
+        lbl.textContent = unit === 'bh'
+          ? 'Jumlah Sampah (satuan buah / bh)'
+          : 'Berat Sampah (Boleh pakai koma / titik)';
+      }
+      document.getElementById('setorBerat').placeholder =
+        unit === 'bh' ? 'Misal: 5 atau 10' : (unit === 'gr' ? 'Misal: 250 atau 500' : 'Misal: 1,25 atau 0,5');
       updateSetorPreview();
     }
 
@@ -2589,12 +2796,11 @@
       const raw = parseAngka(document.getElementById('setorBerat').value);
       const el = document.getElementById('setorPreviewText');
       if (!jenis || raw <= 0) {
-        el.textContent = 'Perkiraan: 0 gr = Rp 0';
+        el.textContent = `Perkiraan: 0 ${STATE.setorUnit} = Rp 0`;
         return;
       }
-      const gram = STATE.setorUnit === 'kg' ? Math.round(raw * 1000 * 100) / 100 : raw;
-      const rp = Math.round((gram / 1000) * (Number(jenis.harga_per_kg) || 0));
-      el.innerHTML = `Perkiraan: <strong>${gram.toLocaleString('id-ID')} gr (${formatBeratKg(gram)})</strong> = <strong style="color:var(--green-deep);">${formatRp(rp)}</strong>`;
+      const calc = hitungNilaiItem(jenis, raw, STATE.setorUnit);
+      el.innerHTML = `Perkiraan: <strong>${calc.displayQty}</strong> = <strong style="color:var(--green-deep);">${formatRp(calc.total_rp)}</strong>`;
     }
 
     function addItemToCart() {
@@ -2603,18 +2809,23 @@
       const idx = parseInt(document.getElementById('setorJenis').value, 10) || 0;
       const jenis = STATE.harga[idx];
       const raw = parseAngka(document.getElementById('setorBerat').value);
-      if (!jenis || raw <= 0) return showToast('Masukkan berat sampah (angka pecahan diperbolehkan).');
+      if (!jenis || raw <= 0) return showToast('Masukkan berat atau jumlah sampah terlebih dahulu.');
 
-      const gram = STATE.setorUnit === 'kg' ? Math.round(raw * 1000 * 100) / 100 : raw;
+      const calc = hitungNilaiItem(jenis, raw, STATE.setorUnit);
       const harga = Number(jenis.harga_per_kg) || 0;
-      const totalRp = Math.round((gram / 1000) * harga);
-      const catatan = String(document.getElementById('setorCatatan').value || '').trim();
+      const rawCatatan = String(document.getElementById('setorCatatan').value || '').trim();
+      const catatan = calc.unit === 'bh'
+        ? `[${formatAngkaId(raw)} bh]${rawCatatan ? ' ' + rawCatatan : ''}`
+        : (calc.itemSatuan === 'gr' ? `[satuan:gr]${rawCatatan ? ' ' + rawCatatan : ''}` : rawCatatan);
 
       STATE.setorCart.push({
         jenis_sampah: jenis.nama_jenis,
-        berat_gram: gram,
+        berat_gram: calc.berat_gram,
+        satuan: calc.unit === 'bh' ? 'bh' : calc.itemSatuan,
+        display_qty: calc.displayQty,
+        detail_text: calc.detailText,
         harga_per_kg: harga,
-        total_rp: totalRp,
+        total_rp: calc.total_rp,
         catatan
       });
 
@@ -2629,6 +2840,14 @@
       renderSetorCart();
     }
 
+    function summarizeItemsQty(items) {
+      const totGr = items.filter(it => detectTrxSatuan(it) !== 'bh').reduce((s, it) => s + (Number(it.berat_gram) || 0), 0);
+      const totBh = items.filter(it => detectTrxSatuan(it) === 'bh').reduce((s, it) => s + (Number(it.berat_gram) || 0), 0);
+      if (totGr > 0 && totBh > 0) return `${formatBeratKg(totGr)} + ${formatAngkaId(totBh)} bh`;
+      if (totBh > 0) return `${formatAngkaId(totBh)} bh`;
+      return formatBeratKg(totGr);
+    }
+
     function renderSetorCart() {
       const wrap = document.getElementById('setorCartWrap');
       const btn = document.getElementById('btnSimpanSetoran');
@@ -2638,7 +2857,7 @@
         return;
       }
       const totRp = STATE.setorCart.reduce((s, it) => s + it.total_rp, 0);
-      const totGr = STATE.setorCart.reduce((s, it) => s + it.berat_gram, 0);
+      const totQtyLabel = summarizeItemsQty(STATE.setorCart);
       btn.disabled = false;
       wrap.innerHTML = `
         <div style="border:1.5px solid #A7F3D0; background:#F0FDF4; border-radius:14px; padding:10px 12px;">
@@ -2647,7 +2866,7 @@
             <div class="list-row" style="padding:7px 0;">
               <div>
                 <div style="font-size:13px; font-weight:700;">${escapeHtml(it.jenis_sampah)}</div>
-                <div style="font-size:11.5px; color:var(--muted-dark);">${formatBeratKg(it.berat_gram)} (${it.berat_gram.toLocaleString('id-ID')} gr) × ${formatRp(it.harga_per_kg)}</div>
+                <div style="font-size:11.5px; color:var(--muted-dark);">${escapeHtml(it.detail_text || formatTrxQty(it))}</div>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <strong style="color:var(--green-deep); font-size:13px;">${formatRp(it.total_rp)}</strong>
@@ -2656,7 +2875,7 @@
             </div>
           `).join('')}
           <div style="display:flex; justify-content:space-between; padding-top:8px; border-top:1px dashed #6EE7B7; font-size:14px; font-weight:800; color:#065F46;">
-            <span>Total (${formatBeratKg(totGr)})</span>
+            <span>Total (${totQtyLabel})</span>
             <span>${formatRp(totRp)}</span>
           </div>
         </div>
@@ -2678,6 +2897,7 @@
         nama: nsb.nama,
         jenis_sampah: it.jenis_sampah,
         berat_gram: it.berat_gram,
+        satuan: it.satuan,
         harga_per_kg: it.harga_per_kg,
         total_rp: it.total_rp,
         catatan: it.catatan
@@ -2723,7 +2943,7 @@
 
     function showStrukModal(nsb, tgl, items) {
       const totRp = items.reduce((s, i) => s + i.total_rp, 0);
-      const totGr = items.reduce((s, i) => s + i.berat_gram, 0);
+      const totQtyLabel = summarizeItemsQty(items);
       const saldoTotal = STATE.transaksi
         .filter(t => String(t.id_nasabah).trim() === nsb.id_nasabah)
         .reduce((s, t) => s + (Number(t.total_rp) || 0), 0);
@@ -2733,9 +2953,9 @@
       waText += `👤 Nasabah: *${nsb.nama}*\n`;
       waText += `🏠 Alamat: ${nsb.alamat || '-'}\n\n`;
       items.forEach((it, i) => {
-        waText += `${i + 1}. ${it.jenis_sampah} (${formatBeratKg(it.berat_gram)}) = *${formatRp(it.total_rp)}*\n`;
+        waText += `${i + 1}. ${it.jenis_sampah} (${formatTrxQty(it)}) = *${formatRp(it.total_rp)}*\n`;
       });
-      waText += `\n⚖️ Total Berat: ${formatBeratKg(totGr)}\n`;
+      waText += `\n⚖️ Total Setor: ${totQtyLabel}\n`;
       waText += `💵 Total Setoran Ini: *${formatRp(totRp)}*\n`;
       waText += `💰 Total Saldo Tabungan: *${formatRp(saldoTotal)}*\n\n`;
       waText += `Terima kasih sudah ikut menjaga kebersihan RW 63 🌿`;
@@ -2747,12 +2967,12 @@
       document.getElementById('strukContentArea').innerHTML = `
         <div class="alert alert-green">
           <strong>${escapeHtml(nsb.nama)}</strong> • ${formatDateIndo(tgl)}<br>
-          Total Setoran: <strong style="font-size:17px;">${formatRp(totRp)}</strong> (${formatBeratKg(totGr)})<br>
+          Total Setoran: <strong style="font-size:17px;">${formatRp(totRp)}</strong> (${totQtyLabel})<br>
           Saldo Tabungan Sekarang: <strong>${formatRp(saldoTotal)}</strong>
         </div>
         ${items.map(it => `
           <div class="list-row">
-            <span>${escapeHtml(it.jenis_sampah)} (${formatBeratKg(it.berat_gram)})</span>
+            <span>${escapeHtml(it.jenis_sampah)} (${formatTrxQty(it)})</span>
             <strong>${formatRp(it.total_rp)}</strong>
           </div>
         `).join('')}
@@ -2971,27 +3191,44 @@
     }
 
     // --- ADMIN TAB 4: HARGA & PENGATURAN ---
+    function buildHargaRowInnerHTML(item, isNew) {
+      const nama = item ? escapeHtml(item.nama_jenis || '') : '';
+      const harga = item && item.harga_per_kg !== undefined ? (Number(item.harga_per_kg) || 0) : '';
+      const sat = normalizeSatuan(item ? item.satuan : 'kg');
+      const ket = item ? escapeHtml(item.keterangan || '') : '';
+      return `
+        ${isNew ? '<div class="new-item-badge">✨ Item Baru (Posisi Paling Atas)</div>' : ''}
+        <div style="display:grid; grid-template-columns:1.6fr 1fr 0.78fr; gap:6px; margin-bottom:6px;">
+          <input class="input he-nama" style="padding:8px 9px; font-size:13px;" value="${nama}" placeholder="Nama jenis item" />
+          <input class="input he-harga" type="number" style="padding:8px 9px; font-size:13px;" value="${harga}" placeholder="Harga (Rp)" />
+          <select class="select he-satuan" style="padding:8px 6px; font-size:13px; font-weight:700;" aria-label="Satuan">
+            <option value="kg" ${sat === 'kg' ? 'selected' : ''}>kg</option>
+            <option value="gr" ${sat === 'gr' ? 'selected' : ''}>gr</option>
+            <option value="bh" ${sat === 'bh' ? 'selected' : ''}>bh</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input class="input he-ket" style="padding:7px 9px; font-size:12px;" value="${ket}" placeholder="Keterangan singkat (opsional)" />
+          <button type="button" class="btn btn-xs btn-red" onclick="this.closest('.harga-ed-row').remove()" title="Hapus item">✕</button>
+        </div>
+      `;
+    }
+
     function renderAdminSettings() {
       document.getElementById('setGasUrl').value = getGasUrl();
       document.getElementById('setNamaBank').value = STATE.pengaturan.nama_bank || '';
       document.getElementById('setWilayah').value = STATE.pengaturan.wilayah || '';
       document.getElementById('setWaAdmin').value = STATE.pengaturan.wa_admin || '';
       document.getElementById('setPassAdmin').value = STATE.pengaturan.password_admin || 'admin63';
+      resetPasswordField('setPassAdmin');
       document.getElementById('setJamMulai').value = STATE.pengaturan.jam_mulai || '09:00';
       document.getElementById('setKuota').value = STATE.pengaturan.kuota_harian || '30';
       document.getElementById('setInterval').value = STATE.pengaturan.interval_menit || '6';
 
       const ed = document.getElementById('admHargaEditor');
-      ed.innerHTML = STATE.harga.map((h, i) => `
+      ed.innerHTML = STATE.harga.map(h => `
         <div class="harga-ed-row" style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; background:#F8FAFC;">
-          <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px; margin-bottom:6px;">
-            <input class="input he-nama" style="padding:8px 10px; font-size:13px;" value="${escapeHtml(h.nama_jenis)}" placeholder="Nama jenis" />
-            <input class="input he-harga" type="number" style="padding:8px 10px; font-size:13px;" value="${Number(h.harga_per_kg) || 0}" placeholder="Rp/kg" />
-          </div>
-          <div style="display:flex; gap:6px;">
-            <input class="input he-ket" style="padding:7px 10px; font-size:12px;" value="${escapeHtml(h.keterangan || '')}" placeholder="Keterangan" />
-            <button type="button" class="btn btn-xs btn-red" onclick="this.closest('.harga-ed-row').remove()">✕</button>
-          </div>
+          ${buildHargaRowInnerHTML(h, false)}
         </div>
       `).join('');
     }
@@ -2999,19 +3236,12 @@
     function addHargaRowUI() {
       const ed = document.getElementById('admHargaEditor');
       const div = document.createElement('div');
-      div.className = 'harga-ed-row';
-      div.style.cssText = 'border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; background:#F8FAFC;';
-      div.innerHTML = `
-        <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px; margin-bottom:6px;">
-          <input class="input he-nama" style="padding:8px 10px; font-size:13px;" placeholder="Nama jenis baru" />
-          <input class="input he-harga" type="number" style="padding:8px 10px; font-size:13px;" placeholder="Rp/kg" />
-        </div>
-        <div style="display:flex; gap:6px;">
-          <input class="input he-ket" style="padding:7px 10px; font-size:12px;" placeholder="Keterangan singkat" />
-          <button type="button" class="btn btn-xs btn-red" onclick="this.closest('.harga-ed-row').remove()">✕</button>
-        </div>
-      `;
-      ed.appendChild(div);
+      div.className = 'harga-ed-row is-new';
+      div.style.cssText = 'border:1.5px solid #10B981; border-radius:12px; padding:10px; margin-bottom:8px; background:#ECFDF5;';
+      div.innerHTML = buildHargaRowInnerHTML(null, true);
+      ed.prepend(div);
+      const nameInput = div.querySelector('.he-nama');
+      if (nameInput) nameInput.focus();
     }
 
     async function saveHargaList() {
@@ -3019,7 +3249,7 @@
       const items = rows.map((r, idx) => ({
         id_jenis: 'JNS-' + String(idx + 1).padStart(2, '0'),
         nama_jenis: r.querySelector('.he-nama').value.trim(),
-        satuan: 'kg',
+        satuan: normalizeSatuan(r.querySelector('.he-satuan') ? r.querySelector('.he-satuan').value : 'kg'),
         harga_per_kg: parseAngka(r.querySelector('.he-harga').value),
         keterangan: r.querySelector('.he-ket').value.trim()
       })).filter(it => it.nama_jenis);
