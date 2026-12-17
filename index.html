@@ -577,16 +577,97 @@
       background: #fff; color: var(--green-deep); box-shadow: 0 2px 6px rgba(15,23,42,0.1);
     }
 
-    /* Admin Subtabs */
+    /* Admin Subtabs (5 tab rapi di layar HP) */
     .admin-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
       background: #E2E8F0; padding: 4px; border-radius: 14px; margin-bottom: 14px;
     }
     .admin-tab-btn {
-      border: none; background: transparent; padding: 9px 4px; border-radius: 11px;
-      font-family: inherit; font-size: 12px; font-weight: 800; color: var(--muted-dark);
+      border: none; background: transparent; padding: 7px 2px; border-radius: 10px;
+      font-family: inherit; font-size: 10.5px; font-weight: 800; color: var(--muted-dark);
       cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; line-height: 1.15;
     }
+    .admin-tab-btn .t-ico { font-size: 15px; line-height: 1; }
+
+    /* Pembagian Tabungan Table & Export Buttons */
+    .preset-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .pchip {
+      border: 1.5px solid #CBD5E1; background: #fff; color: var(--muted-dark);
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+    }
+    .pchip.active {
+      background: #1D6CE0; border-color: #1D6CE0; color: #fff;
+    }
+    .export-btn-grid {
+      display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-pdf {
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+      color: #fff;
+      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.22);
+    }
+    .btn-xls {
+      background: linear-gradient(135deg, #047857, #0E9F6E);
+      color: #fff;
+      box-shadow: 0 5px 12px rgba(4, 120, 87, 0.22);
+    }
+    .report-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+    }
+    .report-table {
+      width: 100%;
+      min-width: 500px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .report-table thead th {
+      background: #0F5132;
+      color: #fff;
+      font-weight: 800;
+      padding: 9px 7px;
+      text-align: left;
+      border-bottom: 2px solid #0B3D26;
+      white-space: nowrap;
+    }
+    .report-table thead th.tc { text-align: center; }
+    .report-table thead th.tr { text-align: right; }
+    .report-table tbody td {
+      padding: 9px 7px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: middle;
+    }
+    .report-table tbody tr:nth-child(even) { background: #F4FAF7; }
+    .report-table tbody td.tc { text-align: center; }
+    .report-table tbody td.tr { text-align: right; font-weight: 800; color: var(--green-deep); white-space: nowrap; }
+    .report-table tbody td.id-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted-dark); white-space: nowrap; }
+    .report-table tbody td.ttd-cell {
+      width: 110px;
+      height: 36px;
+      font-size: 10.5px;
+      color: #64748B;
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+    .report-table tbody td.ttd-even { padding-left: 26px; }
+    .report-table tfoot td {
+      background: #DCFCE7;
+      color: #064E3B;
+      font-weight: 800;
+      padding: 10px 7px;
+      border-top: 2px solid #16A34A;
+    }
+    .report-table tfoot td.tr { text-align: right; white-space: nowrap; font-size: 13px; }
     .admin-tab-btn.active {
       background: #fff; color: var(--green-deep); box-shadow: 0 2px 8px rgba(15,23,42,0.08);
     }
@@ -825,7 +906,7 @@
   <div class="main-content">
     <div id="gasSetupBanner" class="alert alert-amber" style="display:none; margin-top:4px;">
       <strong>⚙️ Koneksi Google Sheet belum dipasang.</strong><br>
-      Buka <strong>Admin → Atur</strong> untuk menempel link <code>/exec</code>, atau tanam permanen pada baris <code>DEFAULT_GAS_URL</code> di file <code>index.html</code>.
+      Buka <strong>Admin → Atur</strong> untuk menempel link <code>/exec</code>, atau tanam permanen pada baris <code>DEFAULT_GAS_URL</code> di file <code>index_ver2.html</code> (atau <code>index.html</code>).
     </div>
 
     <!-- ==================== VIEW 1: BERANDA ==================== -->
@@ -1008,10 +1089,11 @@
         </div>
 
         <div class="admin-tabs">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('presensi', this)">✍️ Antrean</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('setor', this)">⚖️ Setoran</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('nasabah', this)">👥 Nasabah</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('setting', this)">⚙️ Atur</button>
+          <button class="admin-tab-btn active" onclick="switchAdminTab('presensi', this)"><span class="t-ico">✍️</span><span>Antrean</span></button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('setor', this)"><span class="t-ico">⚖️</span><span>Setoran</span></button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('nasabah', this)"><span class="t-ico">👥</span><span>Nasabah</span></button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tabungan', this)"><span class="t-ico">📑</span><span>Tabungan</span></button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('setting', this)"><span class="t-ico">⚙️</span><span>Atur</span></button>
         </div>
 
         <!-- ADMIN PANE 1: ANTREAN & PRESENSI TTD -->
@@ -1092,7 +1174,8 @@
           <div class="card">
             <div class="card-title">
               <span>👥 Data Nasabah</span>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-xs btn-green" onclick="openSaldoAwalModal()">💰 Saldo Awal</button>
                 <button class="btn btn-xs btn-outline" onclick="exportNasabahCSV()">⬇ CSV</button>
                 <button class="btn btn-xs btn-primary" onclick="openAddNasabahModal()">+ Baru</button>
               </div>
@@ -1106,6 +1189,7 @@
               <button class="fchip active" onclick="setNasabahFilter('all', this)">Semua</button>
               <button class="fchip" onclick="setNasabahFilter('aktif', this)">Aktif</button>
               <button class="fchip" onclick="setNasabahFilter('nonaktif', this)">Non Aktif</button>
+              <button class="fchip" onclick="setNasabahFilter('bersaldo', this)">Bersaldo &gt; 0</button>
               <button class="fchip" onclick="setNasabahFilter('nowa', this)">Belum Ada WA</button>
             </div>
 
@@ -1128,7 +1212,94 @@
           </div>
         </div>
 
-        <!-- ADMIN PANE 4: HARGA & PENGATURAN -->
+        <!-- ADMIN PANE 4: DAFTAR PEMBAGIAN TABUNGAN (PDF & XLS) -->
+        <div id="admin-pane-tabungan" class="admin-pane">
+          <div class="card">
+            <div class="card-title">
+              <span>📑 Daftar Pembagian Tabungan</span>
+              <button type="button" class="btn btn-xs btn-green" onclick="openSaldoAwalModal()">💰 + Saldo Awal</button>
+            </div>
+            <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted-dark); line-height:1.45;">
+              Menampilkan daftar lengkap khusus nasabah yang <strong>memiliki saldo tabungan</strong> hingga batas periode terpilih, lengkap dengan <strong>No. Anggota</strong> dan <strong>kolom tanda tangan</strong>.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label">Judul Daftar / Keterangan Periode (opsional)</label>
+              <input id="bagikanJudul" class="input" type="text" placeholder="Contoh: Pembagian Tabungan Akhir Tahun 2026" />
+            </div>
+
+            <div class="preset-chips">
+              <button type="button" class="pchip active" onclick="setBagikanPreset('all', this)">Semua s.d. Hari Ini</button>
+              <button type="button" class="pchip" onclick="setBagikanPreset('month', this)">Bulan Ini</button>
+              <button type="button" class="pchip" onclick="setBagikanPreset('year', this)">Tahun Ini</button>
+              <button type="button" class="pchip" onclick="setBagikanPreset('6m', this)">6 Bln Terakhir</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="form-group">
+                <label class="form-label">Dari Tanggal (opsional)</label>
+                <input id="bagikanDari" type="date" class="input" onchange="clearBagikanPresetActive(); renderBagikanTabungan();" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hingga Tanggal (Batas)</label>
+                <input id="bagikanSampai" type="date" class="input" onchange="clearBagikanPresetActive(); renderBagikanTabungan();" />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="form-group">
+                <label class="form-label">Filter Status Nasabah</label>
+                <select id="bagikanStatus" class="select" onchange="renderBagikanTabungan()">
+                  <option value="all">Semua Bersaldo (&gt; Rp 0)</option>
+                  <option value="aktif">Hanya Nasabah Aktif</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Urutan Daftar</label>
+                <select id="bagikanSort" class="select" onchange="renderBagikanTabungan()">
+                  <option value="buku">No. Buku / Urut Daftar</option>
+                  <option value="nama">Nama Nasabah (A–Z)</option>
+                  <option value="id">No. Anggota (ID)</option>
+                  <option value="saldo_desc">Saldo Terbesar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-val" id="bagiCntBersaldo">0</div>
+                <div class="stat-lbl">Bersaldo &gt; 0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" style="color:var(--green-deep); font-size:14px;" id="bagiTotalSaldo">Rp 0</div>
+                <div class="stat-lbl">Total Tabungan</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" style="color:var(--muted);" id="bagiCntNol">0</div>
+                <div class="stat-lbl">Saldo Rp 0</div>
+              </div>
+            </div>
+
+            <div class="export-btn-grid">
+              <button type="button" id="btnExportBagiPdf" class="btn btn-pdf btn-sm" onclick="downloadPembagianPDF()">📄 Simpan PDF</button>
+              <button type="button" id="btnExportBagiXls" class="btn btn-xls btn-sm" onclick="downloadPembagianXLS()">📊 Simpan XLS</button>
+              <button type="button" id="btnExportBagiPrint" class="btn btn-outline btn-sm" onclick="printPembagianTabungan()">🖨️ Cetak</button>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); margin:-4px 0 12px; line-height:1.45;">
+              File <strong>PDF</strong> siap langsung dicetak ukuran A4 (lengkap baris tanda tangan selang-seling). File <strong>XLS</strong> berisi 2 sheet: <em>Daftar Pembagian</em> (rumus <code>SUM</code> otomatis) &amp; <em>Rincian Transaksi</em>.
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <input id="bagiQuickSearch" class="input" type="text" style="padding:9px 12px; font-size:13px;" placeholder="🔍 Cari nama / no. anggota di preview layar..." oninput="renderBagikanTabungan()" />
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">Catatan: pencarian ini hanya untuk cek cepat di layar (ekspor PDF/XLS tetap memuat seluruh nasabah bersaldo pada periode terpilih).</div>
+            </div>
+
+            <div id="bagiPeriodNote" style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:8px;"></div>
+            <div id="bagiTableContainer"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 5: HARGA & PENGATURAN -->
         <div id="admin-pane-setting" class="admin-pane">
           <!-- Koneksi GAS -->
           <div class="card">
@@ -1400,6 +1571,56 @@
     </div>
   </div>
 
+  <!-- MODAL: INPUT SALDO AWAL TABUNGAN (ADMIN) -->
+  <div id="modalSaldoAwal" class="modal-bg" onclick="if(event.target===this) closeModal('modalSaldoAwal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>💰 Input Saldo Awal Nasabah</h3>
+        <button class="close-btn" onclick="closeModal('modalSaldoAwal')">&times;</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted-dark); line-height:1.45;">
+        Gunakan menu ini untuk memindahkan <strong>saldo tabungan lama</strong> dari buku catatan manual ke aplikasi. Berat otomatis dicatat <strong>0</strong> agar tidak memengaruhi total kg sampah.
+      </p>
+
+      <div id="saLastSavedBanner" style="display:none;"></div>
+
+      <div class="form-group">
+        <label class="form-label">1. Pilih Nasabah (Ketik Nama / No. Buku)</label>
+        <div class="ls-wrap">
+          <input id="saNasabahInput" class="input" type="text" placeholder="Ketik nama atau nomor buku 3 digit..." autocomplete="off" oninput="searchNasabahField('sa')" onfocus="searchNasabahField('sa')" />
+          <input type="hidden" id="saNasabahId" value="" />
+          <div id="saNasabahList" class="ls-list"></div>
+        </div>
+      </div>
+
+      <div id="saNasabahStatusBox"></div>
+
+      <div class="form-group">
+        <label class="form-label">2. Tanggal Pencatatan Saldo Awal</label>
+        <input id="saTanggal" type="date" class="input" />
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Tips: sesuaikan tanggal agar masuk dalam rentang periode pembagian tabungan.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. Nominal Saldo Awal (Rupiah)</label>
+        <input id="saNominal" class="input" type="text" inputmode="numeric" placeholder="Contoh: 125000 atau 125.000" oninput="updateSaldoAwalPreview()" onkeydown="if(event.key==='Enter') submitSaldoAwal()" />
+        <div id="saNominalPreview" style="margin-top:6px; padding:8px 11px; border-radius:10px; background:#ECFDF5; border:1px solid #A7F3D0; font-size:13px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; align-items:center;">
+          <span>Nominal terbaca:</span>
+          <strong id="saNominalText" style="font-size:16px;">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. Keterangan (opsional)</label>
+        <input id="saCatatan" class="input" type="text" placeholder="Contoh: Pindahan saldo buku tabungan lama" />
+      </div>
+
+      <button id="btnSimpanSaldoAwal" class="btn btn-primary btn-block" onclick="submitSaldoAwal()">
+        💾 Simpan Saldo Awal ke Google Sheet
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL: STRUK SETORAN BERHASIL -->
   <div id="modalStruk" class="modal-bg" onclick="if(event.target===this) closeModal('modalStruk')">
     <div class="modal-sheet">
@@ -1431,7 +1652,7 @@
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:12px; font-size:12px; color:var(--muted-dark); line-height:1.6;">
         <strong>Bank Sampah "Sawo Kecik" RW 63</strong><br>
         Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman, Yogyakarta.<br>
-        <strong>Tampilan:</strong> Cerah &amp; Ramah (Standalone) • <strong>Developer:</strong> fatur62<br>
+        <strong>Tampilan:</strong> Versi 2 — Cerah &amp; Ramah (Input Saldo Awal &amp; Pembagian Tabungan PDF/XLS) • <strong>Developer:</strong> fatur62<br>
         <strong>Lisensi:</strong> MIT License — Bebas dimanfaatkan untuk kegiatan warga &amp; lingkungan.
       </div>
     </div>
@@ -1444,7 +1665,7 @@
     // TEMPEL LINK WEB APP (/exec) GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
     // =========================================================================
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz03YDT8yllzEbQiqpx1_dIqe-M4phIlfp2JGrhh-f9xtIiDGXenShYm0dVLq0LwRHKcQ/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbznkdHAiXAZO_c9ufjbKAQtiCOITMkTCo48iC9cOSy85BjEwi2arxpfSsnwFaEoOTE5fQ/exec';
 
     // (Opsional) Jika ingin memunculkan tombol pindah ke Repo Versi 1,
     // isi dengan link lengkap Repo 1, misal: 'https://pcgprw63.github.io/bank-sampah-rw63/'
@@ -1568,9 +1789,15 @@
       return 'kg';
     }
 
+    function isSaldoAwalTrx(t) {
+      const j = String((t && t.jenis_sampah) || '').toLowerCase();
+      return j.includes('saldo awal');
+    }
+
     function formatTrxQty(t) {
-      const st = detectTrxSatuan(t);
       const val = Number(t.berat_gram) || 0;
+      if (isSaldoAwalTrx(t) && val === 0) return 'Saldo pindahan';
+      const st = detectTrxSatuan(t);
       if (st === 'bh') return `${formatAngkaId(val)} bh`;
       if (st === 'gr') return `${formatAngkaId(val)} gr`;
       return formatBeratKg(val);
@@ -2099,6 +2326,8 @@
         document.getElementById('setorNasabahSelected').textContent = `✓ Terpilih: ${nsb.nama} (${nsb.alamat || '-'})`;
       } else if (prefix === 'wa') {
         document.getElementById('waBaruInput').value = nsb.no_wa || '';
+      } else if (prefix === 'sa') {
+        renderSaldoAwalNasabahInfo(nsb);
       }
     }
 
@@ -2605,6 +2834,7 @@
       if (pane) pane.classList.add('active');
       if (tab === 'presensi') renderAdminAntrean();
       if (tab === 'nasabah') renderAdminNasabah();
+      if (tab === 'tabungan') renderBagikanTabungan();
       if (tab === 'setting') renderAdminSettings();
     }
 
@@ -2616,8 +2846,12 @@
       if (!document.getElementById('setorTanggal').value) {
         document.getElementById('setorTanggal').value = getTodayISO();
       }
+      if (!document.getElementById('bagikanSampai').value) {
+        document.getElementById('bagikanSampai').value = getTodayISO();
+      }
       renderAdminAntrean();
       renderAdminNasabah();
+      renderBagikanTabungan();
       renderAdminSettings();
       renderSetorCart();
     }
@@ -2993,12 +3227,24 @@
       renderAdminNasabah();
     }
 
-    function getFilteredNasabah() {
+    function buildSaldoMapAll() {
+      const map = {};
+      STATE.transaksi.forEach(t => {
+        const id = String(t.id_nasabah || '').trim();
+        if (!id) return;
+        map[id] = (map[id] || 0) + Math.round(parseRupiahSafe(t.total_rp));
+      });
+      return map;
+    }
+
+    function getFilteredNasabah(saldoMap) {
+      const sMap = saldoMap || buildSaldoMapAll();
       const q = String(document.getElementById('admNasabahSearch').value || '').trim().toLowerCase();
       return STATE.nasabah.filter(n => {
         const st = getStatusNasabah(n);
         if (adminNasabahFilter === 'aktif' && st !== 'Aktif') return false;
         if (adminNasabahFilter === 'nonaktif' && st !== 'Non Aktif') return false;
+        if (adminNasabahFilter === 'bersaldo' && (sMap[String(n.id_nasabah || '').trim()] || 0) <= 0) return false;
         if (adminNasabahFilter === 'nowa' && String(n.no_wa || '').trim() !== '') return false;
         if (!q) return true;
         return (n.nama + ' ' + n.alamat + ' ' + n.id_nasabah + ' ' + (n.no_wa || '')).toLowerCase().includes(q);
@@ -3011,7 +3257,8 @@
     }
 
     function renderAdminNasabah() {
-      const filtered = getFilteredNasabah();
+      const saldoMap = buildSaldoMapAll();
+      const filtered = getFilteredNasabah(saldoMap);
       const pageSize = parseInt(document.getElementById('admPageSize').value, 10) || 25;
       const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
       if (adminNasabahPage > totalPages) adminNasabahPage = totalPages;
@@ -3035,22 +3282,24 @@
       listEl.innerHTML = slice.map(n => {
         const st = getStatusNasabah(n);
         const nextSt = st === 'Aktif' ? 'Non Aktif' : 'Aktif';
+        const curSaldo = saldoMap[String(n.id_nasabah || '').trim()] || 0;
         return `
           <div style="border:1px solid var(--border); border-radius:14px; padding:11px 12px; margin-bottom:8px; background:#fff;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
               <div>
                 <div style="font-size:14px; font-weight:800;">${escapeHtml(n.nama)}</div>
                 <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(n.alamat || '-')} • PIN: <strong>${escapeHtml(n.pin || '-')}</strong></div>
-                <div style="font-size:11.5px; color:${n.no_wa ? 'var(--green-deep)' : 'var(--amber)'};">WA: ${n.no_wa ? escapeHtml(n.no_wa) : 'Belum ada No. WA'}</div>
+                <div style="font-size:11.5px; color:${n.no_wa ? 'var(--green-deep)' : 'var(--amber)'};">WA: ${n.no_wa ? escapeHtml(n.no_wa) : 'Belum ada No. WA'} • <strong style="color:${curSaldo > 0 ? 'var(--green-deep)' : 'var(--muted)'};">Saldo: ${formatRp(curSaldo)}</strong></div>
               </div>
               <span class="pill ${st === 'Aktif' ? 'pill-green' : 'pill-red'}">${st}</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-xs btn-green" onclick="openSaldoAwalModal('${escapeHtml(n.id_nasabah)}')">💰 Saldo Awal</button>
+              <button class="btn btn-xs btn-blue" onclick="openEditNasabahModal('${escapeHtml(n.id_nasabah)}')">✏️ Edit / WA</button>
+              <button class="btn btn-xs btn-amber" onclick="resetPinNasabah('${escapeHtml(n.id_nasabah)}')">🔑 Reset PIN</button>
               <button class="btn btn-xs ${st === 'Aktif' ? 'btn-outline' : 'btn-green'}" onclick="toggleStatusNasabah('${escapeHtml(n.id_nasabah)}', '${nextSt}')">
                 ${st === 'Aktif' ? '⛔ Non Aktifkan' : '✅ Aktifkan'}
               </button>
-              <button class="btn btn-xs btn-blue" onclick="openEditNasabahModal('${escapeHtml(n.id_nasabah)}')">✏️ Edit / WA</button>
-              <button class="btn btn-xs btn-amber" onclick="resetPinNasabah('${escapeHtml(n.id_nasabah)}')">🔑 Reset PIN</button>
             </div>
           </div>
         `;
@@ -3177,6 +3426,163 @@
       }
     }
 
+    // --- INPUT SALDO AWAL NASABAH (ADMIN) ---
+    function parseNominalSaldoAwal(raw) {
+      const digits = String(raw || '').replace(/[^\d]/g, '');
+      if (!digits) return 0;
+      return parseInt(digits, 10) || 0;
+    }
+
+    function openSaldoAwalModal(preselectId) {
+      const banner = document.getElementById('saLastSavedBanner');
+      if (banner) { banner.style.display = 'none'; banner.innerHTML = ''; }
+      document.getElementById('saTanggal').value = getTodayISO();
+      document.getElementById('saNominal').value = '';
+      document.getElementById('saCatatan').value = '';
+      updateSaldoAwalPreview();
+
+      if (preselectId) {
+        const nsb = STATE.nasabah.find(n => String(n.id_nasabah).trim() === String(preselectId).trim());
+        if (nsb) {
+          document.getElementById('saNasabahInput').value = nsb.nama;
+          document.getElementById('saNasabahId').value = nsb.id_nasabah;
+          renderSaldoAwalNasabahInfo(nsb);
+        }
+      } else {
+        document.getElementById('saNasabahInput').value = '';
+        document.getElementById('saNasabahId').value = '';
+        document.getElementById('saNasabahStatusBox').innerHTML = '';
+      }
+      openModal('modalSaldoAwal');
+      setTimeout(() => {
+        if (preselectId) {
+          document.getElementById('saNominal').focus();
+        } else {
+          document.getElementById('saNasabahInput').focus();
+        }
+      }, 140);
+    }
+
+    function renderSaldoAwalNasabahInfo(nsb) {
+      const box = document.getElementById('saNasabahStatusBox');
+      if (!nsb) { box.innerHTML = ''; return; }
+      const trxUser = STATE.transaksi.filter(t => String(t.id_nasabah || '').trim() === String(nsb.id_nasabah).trim());
+      const curSaldo = trxUser.reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+      const prevSaldoAwal = trxUser.filter(t => isSaldoAwalTrx(t));
+
+      if (prevSaldoAwal.length > 0) {
+        const lastSa = prevSaldoAwal[prevSaldoAwal.length - 1];
+        const totSa = prevSaldoAwal.reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+        box.innerHTML = `
+          <div class="alert alert-amber" style="margin-bottom:12px;">
+            <strong>⚠️ Perhatian — Sudah Ada Saldo Awal!</strong><br>
+            <strong>${escapeHtml(nsb.nama)}</strong> sudah memiliki catatan Saldo Awal sebesar <strong>${formatRp(totSa)}</strong> (terakhir ${formatDateIndo(lastSa.tanggal)}). Total saldo saat ini: <strong>${formatRp(curSaldo)}</strong>.<br>
+            <small>Lanjutkan hanya jika memang ingin menambah saldo tambahan.</small>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="alert alert-blue" style="margin-bottom:12px;">
+            👤 <strong>${escapeHtml(nsb.nama)}</strong> (${escapeHtml(nsb.alamat || '-')})<br>
+            Total saldo tercatat saat ini: <strong>${formatRp(curSaldo)}</strong>
+          </div>
+        `;
+      }
+    }
+
+    function updateSaldoAwalPreview() {
+      const val = parseNominalSaldoAwal(document.getElementById('saNominal').value);
+      document.getElementById('saNominalText').textContent = formatRp(val);
+    }
+
+    async function submitSaldoAwal() {
+      const idNsb = String(document.getElementById('saNasabahId').value || '').trim();
+      const nsb = STATE.nasabah.find(n => String(n.id_nasabah).trim() === idNsb);
+      const tgl = document.getElementById('saTanggal').value || getTodayISO();
+      const nominal = parseNominalSaldoAwal(document.getElementById('saNominal').value);
+      const catatanRaw = String(document.getElementById('saCatatan').value || '').trim();
+      const catatan = catatanRaw || 'Pindahan saldo buku tabungan lama';
+
+      if (!nsb) return showToast('Pilih nama nasabah terlebih dahulu.');
+      if (nominal <= 0) return showToast('Masukkan nominal saldo awal lebih dari Rp 0.');
+
+      const hasPrevSa = STATE.transaksi.some(t =>
+        String(t.id_nasabah || '').trim() === nsb.id_nasabah && isSaldoAwalTrx(t)
+      );
+      if (hasPrevSa) {
+        const ok = confirm(`"${nsb.nama}" sudah pernah diinput Saldo Awal sebelumnya.\nTetap tambahkan saldo awal sebesar ${formatRp(nominal)}?`);
+        if (!ok) return;
+      }
+
+      const btn = document.getElementById('btnSimpanSaldoAwal');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan ke Google Sheet...';
+
+      const itemPayload = {
+        id_nasabah: nsb.id_nasabah,
+        nama: nsb.nama,
+        jenis_sampah: 'Saldo Awal Tabungan',
+        berat_gram: 0,
+        harga_per_kg: 0,
+        total_rp: nominal,
+        catatan: catatan
+      };
+
+      try {
+        const res = await postToGas({
+          action: 'catat_setoran',
+          tanggal: tgl,
+          id_nasabah: nsb.id_nasabah,
+          nama: nsb.nama,
+          items: [itemPayload]
+        });
+
+        if (res.status === 'ok' || res.status === 'local_only') {
+          STATE.transaksi.push({
+            id_transaksi: 'SALDO-AWAL-' + Date.now(),
+            tanggal: tgl,
+            ...itemPayload
+          });
+          saveCache();
+          refreshAllUI();
+
+          const totalBaru = STATE.transaksi
+            .filter(t => String(t.id_nasabah || '').trim() === nsb.id_nasabah)
+            .reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+
+          const waText = `💰 *INFO SALDO AWAL BANK SAMPAH "SAWO KECIK" RW 63*\n\n` +
+            `Halo Ibu/Bapak *${nsb.nama}*,\n` +
+            `Saldo tabungan lama Anda sebesar *${formatRp(nominal)}* telah dicatat ke aplikasi pada ${formatDateIndo(tgl)}.\n` +
+            `Total saldo tabungan Anda saat ini: *${formatRp(totalBaru)}*.\n\n` +
+            `Silakan cek sewaktu-waktu lewat menu Cek Saldo memakai PIN 4 digit Anda. Terima kasih 🌿`;
+          const waBtnHtml = nsb.no_wa
+            ? `<div style="margin-top:6px;"><a class="btn btn-xs btn-green" href="https://wa.me/${cleanPhone(nsb.no_wa)}?text=${encodeURIComponent(waText)}" target="_blank">📲 Kirim Info Saldo ke WA Nasabah</a></div>`
+            : '';
+
+          const banner = document.getElementById('saLastSavedBanner');
+          banner.className = 'alert alert-green';
+          banner.style.display = 'block';
+          banner.innerHTML = `✅ <strong>Tersimpan!</strong> Saldo Awal <strong>${escapeHtml(nsb.nama)}</strong> sebesar <strong>${formatRp(nominal)}</strong> sudah masuk GSheet (Total saldo: <strong>${formatRp(totalBaru)}</strong>).${waBtnHtml}<div style="margin-top:4px; font-size:11.5px;">Silakan ketik nama nasabah berikutnya atau tutup jendela ini.</div>`;
+
+          // Siap lanjut input nasabah berikutnya
+          document.getElementById('saNasabahInput').value = '';
+          document.getElementById('saNasabahId').value = '';
+          document.getElementById('saNasabahStatusBox').innerHTML = '';
+          document.getElementById('saNominal').value = '';
+          document.getElementById('saCatatan').value = '';
+          updateSaldoAwalPreview();
+          showToast(`Saldo awal ${nsb.nama} (${formatRp(nominal)}) tersimpan!`);
+        } else {
+          throw new Error(res.message || 'Gagal menyimpan saldo awal');
+        }
+      } catch (err) {
+        showToast('Gagal: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Simpan Saldo Awal ke Google Sheet';
+      }
+    }
+
     function exportNasabahCSV() {
       const headers = ['id_nasabah', 'nama', 'alamat', 'rw', 'no_wa', 'pin', 'status'];
       const rows = [headers.join(',')].concat(
@@ -3190,7 +3596,1058 @@
       showToast('File CSV daftar nasabah diunduh.');
     }
 
-    // --- ADMIN TAB 4: HARGA & PENGATURAN ---
+    // =========================================================================
+    // ADMIN TAB 4: DAFTAR PEMBAGIAN TABUNGAN (FILTER PERIODE, PDF & XLS)
+    // =========================================================================
+    function extractIsoDate(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m) return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (m) return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+      return '';
+    }
+
+    function parseRupiahSafe(val) {
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      let s = String(val || '').trim().replace(/rp/gi, '').replace(/\s+/g, '');
+      if (!s) return 0;
+      if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+        return parseFloat(s.replace(/\./g, '')) || 0;
+      }
+      if (/^-?\d{1,3}(,\d{3})+$/.test(s)) {
+        return parseFloat(s.replace(/,/g, '')) || 0;
+      }
+      return parseAngka(s);
+    }
+
+    function extractNoBuku(nama) {
+      const m = String(nama || '').trim().match(/(\d{1,4})\s*$/);
+      return m ? parseInt(m[1], 10) : 999999;
+    }
+
+    function clearBagikanPresetActive() {
+      document.querySelectorAll('.pchip').forEach(c => c.classList.remove('active'));
+    }
+
+    function setBagikanPreset(preset, btn) {
+      clearBagikanPresetActive();
+      if (btn) btn.classList.add('active');
+      const now = new Date();
+      const today = getTodayISO();
+      let dari = '';
+      let sampai = today;
+
+      if (preset === 'month') {
+        dari = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+      } else if (preset === 'year') {
+        dari = `${now.getFullYear()}-01-01`;
+      } else if (preset === '6m') {
+        const d = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+        dari = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      document.getElementById('bagikanDari').value = dari;
+      document.getElementById('bagikanSampai').value = sampai;
+      renderBagikanTabungan();
+    }
+
+    function getPeriodeLabel(dari, sampai) {
+      if (dari && sampai) return `Periode ${formatDateIndo(dari)} s.d. ${formatDateIndo(sampai)}`;
+      if (sampai) return `Hingga tanggal ${formatDateIndo(sampai)}`;
+      if (dari) return `Mulai tanggal ${formatDateIndo(dari)}`;
+      return `Seluruh Periode s.d. ${formatDateIndo(getTodayISO())}`;
+    }
+
+    function buildPembagianData() {
+      const dariEl = document.getElementById('bagikanDari');
+      const sampaiEl = document.getElementById('bagikanSampai');
+      const statusEl = document.getElementById('bagikanStatus');
+      const sortEl = document.getElementById('bagikanSort');
+      const judulEl = document.getElementById('bagikanJudul');
+
+      const dari = dariEl ? String(dariEl.value || '').trim() : '';
+      const sampai = sampaiEl ? String(sampaiEl.value || '').trim() : '';
+      const statusFilter = statusEl ? statusEl.value : 'all';
+      const sortBy = sortEl ? sortEl.value : 'buku';
+      const customJudul = judulEl ? String(judulEl.value || '').trim() : '';
+
+      // Filter transaksi sesuai rentang periode (inklusif)
+      const trxFiltered = STATE.transaksi.filter(t => {
+        const tgl = extractIsoDate(t.tanggal);
+        if (dari && (!tgl || tgl < dari)) return false;
+        if (sampai && (!tgl || tgl > sampai)) return false;
+        return true;
+      }).sort((a, b) => {
+        const ta = extractIsoDate(a.tanggal);
+        const tb = extractIsoDate(b.tanggal);
+        return ta.localeCompare(tb) || String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
+      });
+
+      // Agregasi saldo per id_nasabah
+      const agg = {};
+      trxFiltered.forEach(t => {
+        const id = String(t.id_nasabah || '').trim();
+        if (!id) return;
+        if (!agg[id]) {
+          agg[id] = { saldo: 0, trxCount: 0, nama: String(t.nama || '').trim(), beratGram: 0, jmlBh: 0 };
+        }
+        agg[id].saldo += Math.round(parseRupiahSafe(t.total_rp));
+        agg[id].trxCount += 1;
+        if (detectTrxSatuan(t) === 'bh') {
+          agg[id].jmlBh += (parseAngka(t.berat_gram) || 0);
+        } else {
+          agg[id].beratGram += (parseAngka(t.berat_gram) || 0);
+        }
+      });
+
+      const knownIds = new Set();
+      const candidates = [];
+
+      STATE.nasabah.forEach(n => {
+        const id = String(n.id_nasabah || '').trim();
+        if (!id) return;
+        knownIds.add(id);
+        const st = getStatusNasabah(n);
+        if (statusFilter === 'aktif' && st !== 'Aktif') return;
+        const a = agg[id] || { saldo: 0, trxCount: 0, beratGram: 0, jmlBh: 0 };
+        candidates.push({
+          id_nasabah: id,
+          nama: String(n.nama || '-').trim(),
+          alamat: String(n.alamat || '').trim(),
+          rw: String(n.rw || '').trim(),
+          status: st,
+          saldo: Math.round(a.saldo),
+          trxCount: a.trxCount,
+          beratGram: a.beratGram,
+          jmlBh: a.jmlBh
+        });
+      });
+
+      // Sertakan bila ada transaksi bersaldo dari ID yang belum/sudah tidak ada di master Nasabah
+      Object.keys(agg).forEach(id => {
+        if (knownIds.has(id)) return;
+        const a = agg[id];
+        if (a.saldo > 0) {
+          candidates.push({
+            id_nasabah: id,
+            nama: a.nama || id,
+            alamat: '',
+            rw: '',
+            status: 'Non-Master',
+            saldo: Math.round(a.saldo),
+            trxCount: a.trxCount,
+            beratGram: a.beratGram,
+            jmlBh: a.jmlBh
+          });
+        }
+      });
+
+      const positiveRows = candidates.filter(r => r.saldo > 0);
+      const excludedZeroCount = candidates.filter(r => r.saldo <= 0).length;
+
+      positiveRows.sort((a, b) => {
+        if (sortBy === 'nama') {
+          return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' });
+        }
+        if (sortBy === 'id') {
+          return a.id_nasabah.localeCompare(b.id_nasabah, 'id');
+        }
+        if (sortBy === 'saldo_desc') {
+          return (b.saldo - a.saldo) || a.nama.localeCompare(b.nama, 'id');
+        }
+        // Default: nomor buku / urutan daftar
+        const na = extractNoBuku(a.nama);
+        const nb = extractNoBuku(b.nama);
+        if (na !== nb) return na - nb;
+        return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' });
+      });
+
+      const rows = positiveRows.map((r, idx) => ({ no: idx + 1, ...r }));
+      const totalSaldo = rows.reduce((s, r) => s + r.saldo, 0);
+      const periodeLabel = getPeriodeLabel(dari, sampai);
+      const namaBank = String(STATE.pengaturan.nama_bank || 'Bank Sampah "Sawo Kecik"').trim();
+      const wilayah = String(STATE.pengaturan.wilayah || 'RW 63 Perum Candi Gebang Permai, Wedomartani, Sleman').trim();
+
+      return {
+        judul: customJudul || 'DAFTAR PEMBAGIAN TABUNGAN NASABAH',
+        customJudul,
+        namaBank,
+        wilayah,
+        dari,
+        sampai,
+        periodeLabel,
+        statusFilter,
+        sortBy,
+        rows,
+        totalSaldo,
+        excludedZeroCount,
+        totalMasterChecked: candidates.length,
+        trxFiltered,
+        tanggalCetak: formatDateIndo(getTodayISO()),
+        fileSlug: (sampai || getTodayISO())
+      };
+    }
+
+    function renderBagikanTabungan() {
+      const sampaiEl = document.getElementById('bagikanSampai');
+      if (sampaiEl && !sampaiEl.value) sampaiEl.value = getTodayISO();
+
+      const data = buildPembagianData();
+      const q = String((document.getElementById('bagiQuickSearch') || {}).value || '').trim().toLowerCase();
+
+      document.getElementById('bagiCntBersaldo').textContent = data.rows.length;
+      document.getElementById('bagiTotalSaldo').textContent = formatRp(data.totalSaldo);
+      document.getElementById('bagiCntNol').textContent = data.excludedZeroCount;
+
+      const hasRows = data.rows.length > 0;
+      document.getElementById('btnExportBagiPdf').disabled = !hasRows;
+      document.getElementById('btnExportBagiXls').disabled = !hasRows;
+      document.getElementById('btnExportBagiPrint').disabled = !hasRows;
+
+      document.getElementById('bagiPeriodNote').textContent =
+        `📅 ${data.periodeLabel} • ${data.statusFilter === 'aktif' ? 'Hanya Aktif' : 'Semua Status'} • ${data.rows.length} nasabah bersaldo > Rp 0`;
+
+      const container = document.getElementById('bagiTableContainer');
+      if (!hasRows) {
+        container.innerHTML = `<div class="muted-empty" style="border:1px dashed #CBD5E1; border-radius:14px;">Belum ada nasabah yang memiliki saldo tabungan (&gt; Rp 0) pada periode <strong>${escapeHtml(data.periodeLabel)}</strong>.<br><small>Catat setoran terlebih dahulu di tab <strong>Setoran</strong> atau perlebar rentang tanggal.</small></div>`;
+        return;
+      }
+
+      const shownRows = q
+        ? data.rows.filter(r => (r.nama + ' ' + r.id_nasabah + ' ' + r.alamat).toLowerCase().includes(q))
+        : data.rows;
+
+      if (shownRows.length === 0) {
+        container.innerHTML = `<div class="muted-empty">Tidak ditemukan nasabah bersaldo yang cocok dengan "${escapeHtml(q)}".</div>`;
+        return;
+      }
+
+      const bodyHtml = shownRows.map(r => {
+        const isEven = (r.no % 2 === 0);
+        const stBadge = r.status === 'Non Aktif'
+          ? ` <span class="pill pill-red" style="font-size:9.5px; padding:1px 6px;">Non Aktif</span>`
+          : '';
+        return `
+          <tr>
+            <td class="tc"><strong>${r.no}</strong></td>
+            <td>
+              <div style="font-weight:700; color:var(--ink);">${escapeHtml(r.nama)}${stBadge}</div>
+              <div style="font-size:10.5px; color:var(--muted);">${escapeHtml(r.alamat || '-')} • ${r.trxCount}× setor</div>
+            </td>
+            <td class="id-cell">${escapeHtml(r.id_nasabah)}</td>
+            <td class="tr">${formatRp(r.saldo)}</td>
+            <td class="ttd-cell ${isEven ? 'ttd-even' : ''}">${r.no}. .................</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th class="tc" style="width:42px;">No.</th>
+                <th>Nama Nasabah</th>
+                <th>No. Anggota</th>
+                <th class="tr">Jumlah Saldo</th>
+                <th style="width:110px;">Tanda Tangan</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">JUMLAH TOTAL (${data.rows.length} nasabah bersaldo${q ? ` • tampil ${shownRows.length}` : ''})</td>
+                <td class="tr">${formatRp(data.totalSaldo)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+    }
+
+    // --- PURE JS PDF 1.4 GENERATOR (ZERO CDN, 100% OFFLINE, A4 PORTRAIT) ---
+    // Lebar karakter standar Helvetica AFM (ASCII 32..126) dalam satuan 1/1000 em
+    const HELV_WIDTHS = [
+      278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+      556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,
+      1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,
+      667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,
+      333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,
+      556,556,333,500,278,556,500,722,500,500,500,334,260,334,584
+    ];
+
+    function pdfSafeText(str) {
+      return String(str == null ? '' : str)
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, '-')
+        .replace(/\u2026/g, '...')
+        .replace(/\u2022/g, '-')
+        .replace(/\u00A0/g, ' ')
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function pdfEsc(str) {
+      return pdfSafeText(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function measurePdfText(str, fontSize, isBold) {
+      const s = pdfSafeText(str);
+      let w = 0;
+      for (let i = 0; i < s.length; i++) {
+        const code = s.charCodeAt(i);
+        const cw = (code >= 32 && code <= 126) ? HELV_WIDTHS[code - 32] : 556;
+        w += cw;
+      }
+      const boldFactor = isBold ? 1.055 : 1.0;
+      return (w / 1000) * fontSize * boldFactor;
+    }
+
+    function wrapPdfText(str, maxWidth, fontSize, isBold) {
+      const s = pdfSafeText(str);
+      if (!s) return [''];
+      if (measurePdfText(s, fontSize, isBold) <= maxWidth) return [s];
+      const words = s.split(' ');
+      const lines = [];
+      let cur = '';
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const test = cur ? (cur + ' ' + word) : word;
+        if (measurePdfText(test, fontSize, isBold) <= maxWidth) {
+          cur = test;
+        } else {
+          if (cur) lines.push(cur);
+          if (measurePdfText(word, fontSize, isBold) > maxWidth) {
+            let chunk = '';
+            for (let c = 0; c < word.length; c++) {
+              const t2 = chunk + word[c];
+              if (measurePdfText(t2, fontSize, isBold) > maxWidth && chunk) {
+                lines.push(chunk);
+                chunk = word[c];
+              } else {
+                chunk = t2;
+              }
+            }
+            cur = chunk;
+          } else {
+            cur = word;
+          }
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function fitSingleLine(str, maxWidth, fontSize, isBold) {
+      let s = pdfSafeText(str);
+      if (measurePdfText(s, fontSize, isBold) <= maxWidth) return s;
+      while (s.length > 3 && measurePdfText(s + '...', fontSize, isBold) > maxWidth) {
+        s = s.slice(0, -1);
+      }
+      return s + '...';
+    }
+
+    function generatePembagianPdfBytes(data) {
+      const PAGE_W = 595.28;
+      const PAGE_H = 841.89;
+      const ML = 36;
+      const MR = 36;
+      const CW = PAGE_W - ML - MR; // 523.28 pt
+      const FOOTER_Y = 30;
+      const BOTTOM_LIMIT = 48;
+
+      // Kolom (jumlah tepat = 523.28 pt)
+      const cols = [
+        { key: 'no',    label: 'No.',          w: 32,     align: 'center' },
+        { key: 'nama',  label: 'Nama Nasabah', w: 170,    align: 'left' },
+        { key: 'id',    label: 'No. Anggota',  w: 128,    align: 'left' },
+        { key: 'saldo', label: 'Jumlah Saldo', w: 86,     align: 'right' },
+        { key: 'ttd',   label: 'Tanda Tangan', w: CW - 416, align: 'center' } // 107.28 pt
+      ];
+      const colX = [];
+      let cx = ML;
+      cols.forEach(c => { colX.push(cx); cx += c.w; });
+
+      const pages = [];
+      let cmds = [];
+      let curY = 0; // Koordinat dari atas ke bawah dikonversi lewat yTop(y) = PAGE_H - y
+
+      const gy = (topDist) => (PAGE_H - topDist).toFixed(2);
+      const rectFill = (x, top, w, h, rgb) => {
+        cmds.push(`q ${rgb} rg ${x.toFixed(2)} ${(PAGE_H - top - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f Q`);
+      };
+      const rectStroke = (x, top, w, h, rgb, lw) => {
+        cmds.push(`q ${rgb} RG ${(lw || 0.5).toFixed(2)} w ${x.toFixed(2)} ${(PAGE_H - top - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re S Q`);
+      };
+      const lineDraw = (x1, top1, x2, top2, rgb, lw) => {
+        cmds.push(`q ${rgb} RG ${(lw || 0.5).toFixed(2)} w ${x1.toFixed(2)} ${gy(top1)} m ${x2.toFixed(2)} ${gy(top2)} l S Q`);
+      };
+      const textDraw = (txt, x, baselineTop, fontKey, size, rgb) => {
+        cmds.push(`q ${rgb} rg BT /${fontKey} ${size.toFixed(1)} Tf ${x.toFixed(2)} ${gy(baselineTop)} Td (${pdfEsc(txt)}) Tj ET Q`);
+      };
+
+      const drawHeaderPage1 = () => {
+        // Strip aksen hijau tua di atas
+        rectFill(ML, 30, CW, 5, '0.059 0.318 0.196');
+        // Judul utama
+        const judulLine = fitSingleLine(data.judul.toUpperCase(), CW, 13.5, true);
+        const jw = measurePdfText(judulLine, 13.5, true);
+        textDraw(judulLine, ML + (CW - jw) / 2, 52, 'F2', 13.5, '0.059 0.090 0.165');
+
+        const bankLine = pdfSafeText(data.namaBank) + '  -  ' + pdfSafeText(data.wilayah);
+        const bankFitted = fitSingleLine(bankLine, CW, 8.8, false);
+        const bw = measurePdfText(bankFitted, 8.8, false);
+        textDraw(bankFitted, ML + (CW - bw) / 2, 66, 'F1', 8.8, '0.278 0.333 0.412');
+
+        const perLine = `${data.periodeLabel}  |  Hanya Nasabah Bersaldo > Rp 0` +
+          (data.statusFilter === 'aktif' ? '  |  Filter: Aktif' : '');
+        const perFitted = fitSingleLine(perLine, CW, 8.6, true);
+        const pw = measurePdfText(perFitted, 8.6, true);
+        textDraw(perFitted, ML + (CW - pw) / 2, 79, 'F2', 8.6, '0.055 0.478 0.325');
+
+        // Kotak ringkasan tipis
+        rectFill(ML, 89, CW, 24, '0.925 0.992 0.961');
+        rectStroke(ML, 89, CW, 24, '0.655 0.953 0.816', 0.6);
+        textDraw(`Jumlah Penerima: ${data.rows.length} nasabah`, ML + 10, 104, 'F2', 8.5, '0.024 0.373 0.275');
+        const totTxt = `Total Saldo: ${formatRp(data.totalSaldo)}`;
+        const totW = measurePdfText(totTxt, 9, true);
+        textDraw(totTxt, ML + (CW - totW) / 2 + 12, 104, 'F2', 9.0, '0.024 0.373 0.275');
+        const tglTxt = `Tgl Cetak: ${data.tanggalCetak}`;
+        const tglW = measurePdfText(tglTxt, 8.0, false);
+        textDraw(tglTxt, ML + CW - tglW - 10, 104, 'F1', 8.0, '0.278 0.333 0.412');
+
+        curY = 123;
+      };
+
+      const drawHeaderCont = () => {
+        rectFill(ML, 30, CW, 3, '0.059 0.318 0.196');
+        textDraw(fitSingleLine(data.judul.toUpperCase() + ' (Lanjutan)', 330, 9.5, true), ML, 46, 'F2', 9.5, '0.059 0.090 0.165');
+        const perS = fitSingleLine(data.periodeLabel, 185, 8.0, false);
+        const perW = measurePdfText(perS, 8.0, false);
+        textDraw(perS, ML + CW - perW, 46, 'F1', 8.0, '0.278 0.333 0.412');
+        curY = 56;
+      };
+
+      const drawTableHeader = () => {
+        const hh = 24;
+        rectFill(ML, curY, CW, hh, '0.059 0.318 0.196');
+        cols.forEach((c, i) => {
+          const x = colX[i];
+          const tw = measurePdfText(c.label, 8.5, true);
+          let tx = x + 6;
+          if (c.align === 'center') tx = x + (c.w - tw) / 2;
+          else if (c.align === 'right') tx = x + c.w - tw - 6;
+          textDraw(c.label, tx, curY + 15.2, 'F2', 8.5, '1 1 1');
+          if (i > 0) lineDraw(x, curY, x, curY + hh, '0.12 0.42 0.27', 0.4);
+        });
+        rectStroke(ML, curY, CW, hh, '0.043 0.239 0.149', 0.6);
+        curY += hh;
+      };
+
+      const startNewPage = (isFirst) => {
+        if (!isFirst) pages.push(cmds);
+        cmds = [];
+        if (isFirst) drawHeaderPage1();
+        else drawHeaderCont();
+        drawTableHeader();
+      };
+
+      // Mulai halaman 1
+      startNewPage(true);
+
+      data.rows.forEach((row) => {
+        const nameLines = wrapPdfText(row.nama, cols[1].w - 10, 8.5, false).slice(0, 2);
+        const rowH = Math.max(28, nameLines.length > 1 ? 32 : 28);
+
+        if (curY + rowH > PAGE_H - BOTTOM_LIMIT) {
+          startNewPage(false);
+        }
+
+        const isEven = (row.no % 2 === 0);
+        if (isEven) rectFill(ML, curY, CW, rowH, '0.957 0.980 0.969');
+
+        // Border sel
+        rectStroke(ML, curY, CW, rowH, '0.796 0.835 0.882', 0.45);
+        for (let i = 1; i < cols.length; i++) {
+          lineDraw(colX[i], curY, colX[i], curY + rowH, '0.796 0.835 0.882', 0.45);
+        }
+
+        const midBase = curY + (rowH / 2) + 3;
+
+        // No.
+        const noStr = String(row.no);
+        const noW = measurePdfText(noStr, 8.5, true);
+        textDraw(noStr, colX[0] + (cols[0].w - noW) / 2, midBase, 'F2', 8.5, '0.059 0.090 0.165');
+
+        // Nama Nasabah (bisa 1-2 baris)
+        if (nameLines.length === 1) {
+          textDraw(nameLines[0], colX[1] + 5, midBase, 'F1', 8.5, '0.059 0.090 0.165');
+        } else {
+          textDraw(nameLines[0], colX[1] + 5, curY + 13, 'F1', 8.2, '0.059 0.090 0.165');
+          textDraw(fitSingleLine(nameLines[1], cols[1].w - 10, 8.2, false), colX[1] + 5, curY + 23.5, 'F1', 8.2, '0.059 0.090 0.165');
+        }
+
+        // No. Anggota
+        const idStr = fitSingleLine(row.id_nasabah, cols[2].w - 8, 7.6, false);
+        textDraw(idStr, colX[2] + 4, midBase - 0.3, 'F1', 7.6, '0.200 0.255 0.333');
+
+        // Jumlah Saldo
+        const saldoStr = formatRp(row.saldo);
+        const saldoW = measurePdfText(saldoStr, 8.5, true);
+        textDraw(saldoStr, colX[3] + cols[3].w - saldoW - 5, midBase, 'F2', 8.5, '0.016 0.471 0.341');
+
+        // Kolom Tanda Tangan (selang-seling kiri / tengah kanan agar lega)
+        const ttdLabel = `${row.no}.`;
+        const ttdX = isEven ? (colX[4] + 38) : (colX[4] + 6);
+        const dotStart = ttdX + measurePdfText(ttdLabel, 7.8, false) + 2;
+        const dotEnd = isEven ? (colX[4] + cols[4].w - 6) : (colX[4] + cols[4].w - 38);
+        textDraw(ttdLabel, ttdX, curY + rowH - 6.5, 'F1', 7.8, '0.392 0.455 0.545');
+        lineDraw(dotStart, curY + rowH - 6, dotEnd, curY + rowH - 6, '0.580 0.639 0.722', 0.45);
+
+        curY += rowH;
+      });
+
+      // Baris JUMLAH TOTAL
+      if (curY + 24 > PAGE_H - BOTTOM_LIMIT) {
+        startNewPage(false);
+      }
+      const totH = 24;
+      rectFill(ML, curY, CW, totH, '0.863 0.988 0.906');
+      rectStroke(ML, curY, CW, totH, '0.086 0.639 0.290', 0.8);
+      lineDraw(colX[3], curY, colX[3], curY + totH, '0.086 0.639 0.290', 0.6);
+      lineDraw(colX[4], curY, colX[4], curY + totH, '0.086 0.639 0.290', 0.6);
+
+      textDraw(`JUMLAH TOTAL  (${data.rows.length} nasabah bersaldo)`, ML + 8, curY + 15.2, 'F2', 8.8, '0.024 0.306 0.231');
+      const gtStr = formatRp(data.totalSaldo);
+      const gtW = measurePdfText(gtStr, 9.0, true);
+      textDraw(gtStr, colX[3] + cols[3].w - gtW - 5, curY + 15.2, 'F2', 9.0, '0.024 0.306 0.231');
+      curY += totH;
+
+      // Blok Tanda Tangan Pengurus (pindah halaman jika ruang < 118 pt)
+      if (curY + 118 > PAGE_H - BOTTOM_LIMIT) {
+        pages.push(cmds);
+        cmds = [];
+        drawHeaderCont();
+      }
+      curY += 20;
+      const datePlace = `Wedomartani, ${data.tanggalCetak}`;
+      const dpW = measurePdfText(datePlace, 8.8, false);
+      textDraw(datePlace, ML + CW - dpW - 8, curY, 'F1', 8.8, '0.059 0.090 0.165');
+      curY += 15;
+
+      const sigCols = [
+        { role: 'Ketua Bank Sampah', xCenter: ML + 88 },
+        { role: 'Bendahara', xCenter: ML + CW / 2 },
+        { role: 'Sekretaris', xCenter: ML + CW - 88 }
+      ];
+      sigCols.forEach(sc => {
+        const rw = measurePdfText(sc.role, 8.6, true);
+        textDraw(sc.role, sc.xCenter - rw / 2, curY, 'F2', 8.6, '0.059 0.090 0.165');
+        const blankLine = '( ________________________ )';
+        const blw = measurePdfText(blankLine, 8.0, false);
+        textDraw(blankLine, sc.xCenter - blw / 2, curY + 52, 'F1', 8.0, '0.392 0.455 0.545');
+      });
+
+      pages.push(cmds);
+
+      // Tambahkan footer "Halaman X dari Y" ke setiap halaman
+      const totalPages = pages.length;
+      pages.forEach((pCmds, idx) => {
+        const footLeft = pdfSafeText(`${data.namaBank} - Daftar Pembagian Tabungan`);
+        const footRight = `Halaman ${idx + 1} dari ${totalPages}`;
+        const rw = measurePdfText(footRight, 7.6, false);
+        pCmds.push(`q 0.796 0.835 0.882 RG 0.4 w ${ML} ${(FOOTER_Y + 11).toFixed(2)} m ${PAGE_W - MR} ${(FOOTER_Y + 11).toFixed(2)} l S Q`);
+        pCmds.push(`q 0.392 0.455 0.545 rg BT /F1 7.6 Tf ${ML} ${FOOTER_Y} Td (${pdfEsc(footLeft)}) Tj ET Q`);
+        pCmds.push(`q 0.392 0.455 0.545 rg BT /F1 7.6 Tf ${(PAGE_W - MR - rw).toFixed(2)} ${FOOTER_Y} Td (${pdfEsc(footRight)}) Tj ET Q`);
+      });
+
+      // Susun struktur objek PDF 1.4
+      const objs = [];
+      const addObj = (body) => { objs.push(body); return objs.length; };
+
+      const catalogId = addObj(''); // placeholder 1
+      const pagesId = addObj('');   // placeholder 2
+      const f1Id = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+      const f2Id = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+
+      const pageIds = [];
+      pages.forEach(pCmds => {
+        const stream = pCmds.join('\n') + '\n';
+        const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+        const pageId = addObj(
+          `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PAGE_W.toFixed(2)} ${PAGE_H.toFixed(2)}] ` +
+          `/Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R >> >> /Contents ${contentId} 0 R >>`
+        );
+        pageIds.push(pageId);
+      });
+
+      objs[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+      objs[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      for (let i = 0; i < objs.length; i++) {
+        offsets.push(pdf.length);
+        pdf += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`;
+      }
+      const xrefOffset = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (let i = 1; i <= objs.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+      return bytes;
+    }
+
+    function downloadPembagianPDF() {
+      const data = buildPembagianData();
+      if (data.rows.length === 0) {
+        return showToast('Belum ada nasabah bersaldo > Rp 0 pada periode ini.');
+      }
+      try {
+        const bytes = generatePembagianPdfBytes(data);
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Daftar_Pembagian_Tabungan_SawoKecik_${data.fileSlug}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        showToast(`PDF berhasil diunduh (${data.rows.length} nasabah).`);
+      } catch (err) {
+        showToast('Gagal membuat PDF: ' + err.message);
+      }
+    }
+
+    // --- EXCEL SPREADSHEETML (.xls) GENERATOR (2 SHEETS + SUM FORMULA) ---
+    function xmlEsc(str) {
+      return String(str == null ? '' : str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function generatePembagianXlsXml(data) {
+      const firstDataRow = 7;
+      const lastDataRow = firstDataRow + data.rows.length - 1;
+      const totalRowNum = lastDataRow + 1;
+      const sumFormula = `=SUM(R${firstDataRow}C4:R${lastDataRow}C4)`;
+      const countFormula = `=COUNT(R${firstDataRow}C1:R${lastDataRow}C1)`;
+
+      const mainRowsXml = data.rows.map(r => {
+        const isEven = (r.no % 2 === 0);
+        const ttdText = isEven ? `        ${r.no}. ....................` : `${r.no}. ....................`;
+        const sNo = isEven ? 'sNoEven' : 'sNo';
+        const sTxt = isEven ? 'sTxtEven' : 'sTxt';
+        const sId = isEven ? 'sIdEven' : 'sId';
+        const sRp = isEven ? 'sRpEven' : 'sRp';
+        const sTtd = isEven ? 'sTtdEven' : 'sTtd';
+        return `   <Row ss:Height="30">
+    <Cell ss:StyleID="${sNo}"><Data ss:Type="Number">${r.no}</Data></Cell>
+    <Cell ss:StyleID="${sTxt}"><Data ss:Type="String">${xmlEsc(r.nama)}</Data></Cell>
+    <Cell ss:StyleID="${sId}"><Data ss:Type="String">${xmlEsc(r.id_nasabah)}</Data></Cell>
+    <Cell ss:StyleID="${sRp}"><Data ss:Type="Number">${r.saldo}</Data></Cell>
+    <Cell ss:StyleID="${sTtd}"><Data ss:Type="String">${xmlEsc(ttdText)}</Data></Cell>
+   </Row>`;
+      }).join('\n');
+
+      // Sheet 2: Rincian Transaksi pada periode terpilih
+      const trxFirstRow = 4;
+      const trxLastRow = trxFirstRow + data.trxFiltered.length - 1;
+      const trxRowsXml = data.trxFiltered.map((t, idx) => {
+        const sat = detectTrxSatuan(t);
+        const qtyVal = sat === 'kg' ? ((Number(t.berat_gram) || 0) / 1000) : (Number(t.berat_gram) || 0);
+        const rpVal = Math.round(parseRupiahSafe(t.total_rp));
+        const hrgVal = Math.round(parseRupiahSafe(t.harga_per_kg));
+        const isEven = ((idx + 1) % 2 === 0);
+        const sNo = isEven ? 'sNoEven' : 'sNo';
+        const sTxt = isEven ? 'sTxtEven' : 'sTxt';
+        const sRp = isEven ? 'sRpEven' : 'sRp';
+        const sNum = isEven ? 'sQtyEven' : 'sQty';
+        return `   <Row ss:Height="19">
+    <Cell ss:StyleID="${sNo}"><Data ss:Type="Number">${idx + 1}</Data></Cell>
+    <Cell ss:StyleID="${sNo}"><Data ss:Type="String">${xmlEsc(extractIsoDate(t.tanggal))}</Data></Cell>
+    <Cell ss:StyleID="${sTxt}"><Data ss:Type="String">${xmlEsc(t.id_nasabah || '')}</Data></Cell>
+    <Cell ss:StyleID="${sTxt}"><Data ss:Type="String">${xmlEsc(t.nama || '')}</Data></Cell>
+    <Cell ss:StyleID="${sTxt}"><Data ss:Type="String">${xmlEsc(t.jenis_sampah || '')}</Data></Cell>
+    <Cell ss:StyleID="${sNum}"><Data ss:Type="Number">${qtyVal}</Data></Cell>
+    <Cell ss:StyleID="${sNo}"><Data ss:Type="String">${xmlEsc(sat)}</Data></Cell>
+    <Cell ss:StyleID="${sRp}"><Data ss:Type="Number">${hrgVal}</Data></Cell>
+    <Cell ss:StyleID="${sRp}"><Data ss:Type="Number">${rpVal}</Data></Cell>
+    <Cell ss:StyleID="${sTxt}"><Data ss:Type="String">${xmlEsc(t.catatan || '')}</Data></Cell>
+   </Row>`;
+      }).join('\n');
+
+      const trxTotalRow = data.trxFiltered.length > 0 ? `   <Row ss:Height="24">
+    <Cell ss:MergeAcross="7" ss:StyleID="sTotalLbl"><Data ss:Type="String">TOTAL TRANSAKSI PERIODE (${data.trxFiltered.length} baris)</Data></Cell>
+    <Cell ss:StyleID="sTotalRp" ss:Formula="=SUM(R${trxFirstRow}C9:R${trxLastRow}C9)"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="sTotalLbl"><Data ss:Type="String"></Data></Cell>
+   </Row>` : '';
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#0F172A"/>
+   <Alignment ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sTitle">
+   <Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#0F5132"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sSub">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#334155"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sPeriod">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#047857"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sNote">
+   <Font ss:FontName="Calibri" ss:Size="9" ss:Italic="1" ss:Color="#475569"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sHead">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0F5132" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0B3D26"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B3D26"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1E6B47"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1E6B47"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="sNo">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sNoEven">
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sTxt">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sTxtEven">
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sId">
+   <Font ss:FontName="Consolas" ss:Size="9" ss:Color="#334155"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sIdEven">
+   <Font ss:FontName="Consolas" ss:Size="9" ss:Color="#334155"/>
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sRp">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#047857"/>
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sRpEven">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#047857"/>
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sQty">
+   <NumberFormat ss:Format="#,##0.###"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sQtyEven">
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="#,##0.###"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sTtd">
+   <Font ss:FontName="Calibri" ss:Size="9" ss:Color="#64748B"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sTtdEven">
+   <Font ss:FontName="Calibri" ss:Size="9" ss:Color="#64748B"/>
+   <Interior ss:Color="#F4FAF7" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders>
+  </Style>
+  <Style ss:ID="sTotalLbl">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#064E3B"/>
+   <Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#16A34A"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#16A34A"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#16A34A"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#16A34A"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="sTotalRp">
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#064E3B"/>
+   <Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#16A34A"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#16A34A"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#16A34A"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#16A34A"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="sSign">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="sSignLine">
+   <Font ss:FontName="Calibri" ss:Size="9" ss:Color="#475569"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Daftar Pembagian">
+  <Names>
+   <NamedRange ss:Name="Print_Titles" ss:RefersTo="='Daftar Pembagian'!R6:R6"/>
+  </Names>
+  <Table ss:DefaultRowHeight="18">
+   <Column ss:Width="36"/>
+   <Column ss:Width="195"/>
+   <Column ss:Width="145"/>
+   <Column ss:Width="102"/>
+   <Column ss:Width="132"/>
+   <Row ss:Height="26">
+    <Cell ss:MergeAcross="4" ss:StyleID="sTitle"><Data ss:Type="String">${xmlEsc(data.judul.toUpperCase())}</Data></Cell>
+   </Row>
+   <Row ss:Height="18">
+    <Cell ss:MergeAcross="4" ss:StyleID="sSub"><Data ss:Type="String">${xmlEsc(data.namaBank + ' — ' + data.wilayah)}</Data></Cell>
+   </Row>
+   <Row ss:Height="18">
+    <Cell ss:MergeAcross="4" ss:StyleID="sPeriod"><Data ss:Type="String">${xmlEsc(data.periodeLabel + (data.statusFilter === 'aktif' ? ' (Hanya Nasabah Aktif)' : ' (Semua Nasabah Bersaldo > Rp 0)'))}</Data></Cell>
+   </Row>
+   <Row ss:Height="16">
+    <Cell ss:MergeAcross="2" ss:StyleID="sNote"><Data ss:Type="String">${xmlEsc('Hanya mencantumkan nasabah bersaldo > Rp 0 (dikecualikan Rp 0: ' + data.excludedZeroCount + ' orang)')}</Data></Cell>
+    <Cell ss:MergeAcross="1" ss:StyleID="sNote"><Data ss:Type="String">${xmlEsc('Dicetak: ' + data.tanggalCetak)}</Data></Cell>
+   </Row>
+   <Row ss:Height="8"/>
+   <Row ss:Height="26">
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">No.</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Nama Nasabah</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">No. Anggota</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Jumlah Saldo</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Tanda Tangan</Data></Cell>
+   </Row>
+${mainRowsXml}
+   <Row ss:Height="26">
+    <Cell ss:StyleID="sTotalLbl" ss:Formula="${countFormula}"><Data ss:Type="Number">${data.rows.length}</Data></Cell>
+    <Cell ss:MergeAcross="1" ss:StyleID="sTotalLbl"><Data ss:Type="String">${xmlEsc('JUMLAH TOTAL (' + data.rows.length + ' nasabah bersaldo)')}</Data></Cell>
+    <Cell ss:StyleID="sTotalRp" ss:Formula="${sumFormula}"><Data ss:Type="Number">${data.totalSaldo}</Data></Cell>
+    <Cell ss:StyleID="sTotalLbl"><Data ss:Type="String"></Data></Cell>
+   </Row>
+   <Row ss:Height="14"/>
+   <Row ss:Height="18">
+    <Cell ss:Index="4" ss:MergeAcross="1" ss:StyleID="sSignLine"><Data ss:Type="String">${xmlEsc('Wedomartani, ' + data.tanggalCetak)}</Data></Cell>
+   </Row>
+   <Row ss:Height="20">
+    <Cell ss:MergeAcross="1" ss:StyleID="sSign"><Data ss:Type="String">Ketua Bank Sampah</Data></Cell>
+    <Cell ss:StyleID="sSign"><Data ss:Type="String">Bendahara</Data></Cell>
+    <Cell ss:MergeAcross="1" ss:StyleID="sSign"><Data ss:Type="String">Sekretaris</Data></Cell>
+   </Row>
+   <Row ss:Height="36"/>
+   <Row ss:Height="18">
+    <Cell ss:MergeAcross="1" ss:StyleID="sSignLine"><Data ss:Type="String">( _____________________ )</Data></Cell>
+    <Cell ss:StyleID="sSignLine"><Data ss:Type="String">( _____________________ )</Data></Cell>
+    <Cell ss:MergeAcross="1" ss:StyleID="sSignLine"><Data ss:Type="String">( _____________________ )</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Layout x:Orientation="Portrait"/>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3" x:Data="&amp;LBank Sampah Sawo Kecik RW 63&amp;RHalaman &amp;P dari &amp;N"/>
+    <PageMargins x:Bottom="0.6" x:Left="0.4" x:Right="0.4" x:Top="0.5"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <FitWidth>1</FitWidth>
+    <FitHeight>0</FitHeight>
+   </Print>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>6</SplitHorizontal>
+   <TopRowBottomPane>6</TopRowBottomPane>
+   <ActivePane>2</ActivePane>
+  </WorksheetOptions>
+  <AutoFilter x:Range="R6C1:R${lastDataRow}C5" xmlns="urn:schemas-microsoft-com:office:excel"/>
+ </Worksheet>
+ <Worksheet ss:Name="Rincian Transaksi">
+  <Table ss:DefaultRowHeight="18">
+   <Column ss:Width="34"/>
+   <Column ss:Width="76"/>
+   <Column ss:Width="135"/>
+   <Column ss:Width="165"/>
+   <Column ss:Width="145"/>
+   <Column ss:Width="65"/>
+   <Column ss:Width="46"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="95"/>
+   <Column ss:Width="140"/>
+   <Row ss:Height="24">
+    <Cell ss:MergeAcross="9" ss:StyleID="sTitle"><Data ss:Type="String">${xmlEsc('RINCIAN TRANSAKSI — ' + data.periodeLabel.toUpperCase())}</Data></Cell>
+   </Row>
+   <Row ss:Height="16">
+    <Cell ss:MergeAcross="9" ss:StyleID="sSub"><Data ss:Type="String">${xmlEsc(data.namaBank + ' (' + data.trxFiltered.length + ' transaksi)')}</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">No.</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Tanggal</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">No. Anggota</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Nama Nasabah</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Jenis Sampah</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Jumlah</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Satuan</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Harga/Sat</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Total (Rp)</Data></Cell>
+    <Cell ss:StyleID="sHead"><Data ss:Type="String">Catatan</Data></Cell>
+   </Row>
+${trxRowsXml}
+${trxTotalRow}
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup><Layout x:Orientation="Landscape"/></PageSetup>
+   <FreezePanes/><FrozenNoSplit/><SplitHorizontal>3</SplitHorizontal><TopRowBottomPane>3</TopRowBottomPane><ActivePane>2</ActivePane>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>`;
+    }
+
+    function downloadPembagianXLS() {
+      const data = buildPembagianData();
+      if (data.rows.length === 0) {
+        return showToast('Belum ada nasabah bersaldo > Rp 0 pada periode ini.');
+      }
+      try {
+        const xml = generatePembagianXlsXml(data);
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Daftar_Pembagian_Tabungan_SawoKecik_${data.fileSlug}.xls`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        showToast(`File XLS berhasil diunduh (${data.rows.length} nasabah).`);
+      } catch (err) {
+        showToast('Gagal membuat XLS: ' + err.message);
+      }
+    }
+
+    // --- CETAK LANGSUNG A4 (OPTIONAL PRINT PREVIEW) ---
+    function printPembagianTabungan() {
+      const data = buildPembagianData();
+      if (data.rows.length === 0) {
+        return showToast('Belum ada nasabah bersaldo > Rp 0 pada periode ini.');
+      }
+      const w = window.open('', '_blank');
+      if (!w) return showToast('Izinkan popup browser untuk mencetak, atau gunakan tombol Simpan PDF.');
+      const rowsHtml = data.rows.map(r => {
+        const isEven = (r.no % 2 === 0);
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:700;">${r.no}</td>
+            <td>${escapeHtml(r.nama)}</td>
+            <td style="font-family:monospace; font-size:10.5px;">${escapeHtml(r.id_nasabah)}</td>
+            <td style="text-align:right; font-weight:700; white-space:nowrap;">${formatRp(r.saldo)}</td>
+            <td style="height:36px; vertical-align:bottom; font-size:10px; color:#555; padding-left:${isEven ? '38px' : '8px'};">${r.no}. .................</td>
+          </tr>
+        `;
+      }).join('');
+
+      w.document.write(`<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><title>${escapeHtml(data.judul)}</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  body { font-family: Arial, sans-serif; color: #0F172A; font-size: 11px; margin: 0; }
+  h1 { font-size: 15px; margin: 0 0 3px; text-align: center; color: #0F5132; border-top: 4px solid #0F5132; padding-top: 8px; }
+  .sub { text-align: center; color: #334155; font-size: 10.5px; margin-bottom: 3px; }
+  .per { text-align: center; color: #047857; font-weight: 700; font-size: 10.5px; margin-bottom: 10px; }
+  .sum { background: #ECFDF5; border: 1px solid #A7F3D0; padding: 7px 10px; display:flex; justify-content:space-between; font-weight:700; font-size:10.5px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th { background: #0F5132; color: #fff; padding: 7px 6px; border: 1px solid #0B3D26; font-size: 10.5px; }
+  td { border: 1px solid #CBD5E1; padding: 6px; }
+  tbody tr:nth-child(even) { background: #F4FAF7; }
+  tfoot td { background: #DCFCE7; font-weight: 800; border: 1.5px solid #16A34A; padding: 8px 6px; }
+  .sign { margin-top: 22px; page-break-inside: avoid; }
+  .sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 8px; }
+  .sign-space { height: 52px; }
+</style></head><body>
+  <h1>${escapeHtml(data.judul.toUpperCase())}</h1>
+  <div class="sub">${escapeHtml(data.namaBank)} — ${escapeHtml(data.wilayah)}</div>
+  <div class="per">${escapeHtml(data.periodeLabel)} • Hanya Nasabah Bersaldo &gt; Rp 0</div>
+  <div class="sum">
+    <span>Jumlah Penerima: ${data.rows.length} nasabah</span>
+    <span>Total Saldo: ${formatRp(data.totalSaldo)}</span>
+    <span>Tgl Cetak: ${data.tanggalCetak}</span>
+  </div>
+  <table>
+    <thead><tr>
+      <th style="width:36px;">No.</th>
+      <th>Nama Nasabah</th>
+      <th style="width:140px;">No. Anggota</th>
+      <th style="width:98px; text-align:right;">Jumlah Saldo</th>
+      <th style="width:130px;">Tanda Tangan</th>
+    </tr></thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot><tr>
+      <td colspan="3">JUMLAH TOTAL (${data.rows.length} nasabah bersaldo)</td>
+      <td style="text-align:right; white-space:nowrap;">${formatRp(data.totalSaldo)}</td>
+      <td></td>
+    </tr></tfoot>
+  </table>
+  <div class="sign">
+    <div style="text-align:right; margin-bottom:8px;">Wedomartani, ${data.tanggalCetak}</div>
+    <div class="sign-grid">
+      <div><strong>Ketua Bank Sampah</strong><div class="sign-space"></div>( ___________________ )</div>
+      <div><strong>Bendahara</strong><div class="sign-space"></div>( ___________________ )</div>
+      <div><strong>Sekretaris</strong><div class="sign-space"></div>( ___________________ )</div>
+    </div>
+  </div>
+</body></html>`);
+      w.document.close();
+      w.focus();
+      setTimeout(() => { w.print(); }, 350);
+    }
+
+    // --- ADMIN TAB 5: HARGA & PENGATURAN ---
     function buildHargaRowInnerHTML(item, isNew) {
       const nama = item ? escapeHtml(item.nama_jenis || '') : '';
       const harga = item && item.harga_per_kg !== undefined ? (Number(item.harga_per_kg) || 0) : '';
